@@ -1,0 +1,16 @@
+{
+  "usuarios": {
+    "aluno": {
+      "email": "aluno_0204@mailna.co",
+      "senha": "1q2w3e$R"
+    },
+    "instrutor": {
+      "email": "instrutor_0204@mailna.co",
+      "senha": "1q2w3e$R"
+    },
+    "cfc": {
+      "email": "cfc_0204@mailna.co",
+      "senha": "1q2w3e$R"
+    }
+  }
+}
