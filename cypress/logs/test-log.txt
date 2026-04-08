@@ -1,198 +1,106 @@
-2026-04-07T20:48:17.803Z - Iniciando teste
-2026-04-07T20:48:19.952Z - Preenchendo campo de email
-2026-04-07T20:48:20.355Z - Preenchendo campo de senha
-2026-04-07T20:48:21.740Z - Clicando no botão de submit
-2026-04-07T20:48:21.985Z - ✅ Passou: Deve fazer login como aluno
-2026-04-07T20:48:22.075Z - Iniciando teste
-2026-04-07T20:48:22.811Z - Preenchendo campo de email
-2026-04-07T20:48:23.162Z - Preenchendo campo de senha
-2026-04-07T20:48:25.482Z - Clicando no botão de submit
-2026-04-07T20:48:25.621Z - ✅ Passou: Deve fazer login como instrutor
-2026-04-07T20:48:25.708Z - Iniciando teste
-2026-04-07T20:48:26.490Z - Preenchendo campo de email
-2026-04-07T20:48:26.842Z - Preenchendo campo de senha
-2026-04-07T20:48:28.750Z - Clicando no botão de submit
-2026-04-07T20:48:28.905Z - ✅ Passou: Deve fazer login como cfc
-2026-04-07T20:57:41.493Z - Iniciando teste
-2026-04-07T20:57:43.662Z - Preenchendo campo de email
-2026-04-07T20:57:44.083Z - Preenchendo campo de senha
-2026-04-07T20:57:47.146Z - Clicando no botão de submit
-2026-04-07T20:57:47.312Z - ✅ Passou: Deve fazer login como aluno
-2026-04-07T20:57:47.431Z - Iniciando teste
-2026-04-07T20:57:48.280Z - Preenchendo campo de email
-2026-04-07T20:57:48.645Z - Preenchendo campo de senha
-2026-04-07T20:57:51.548Z - Clicando no botão de submit
-2026-04-07T20:57:51.683Z - ✅ Passou: Deve fazer login como instrutor
-2026-04-07T20:57:51.794Z - Iniciando teste
-2026-04-07T20:57:52.577Z - Preenchendo campo de email
-2026-04-07T20:57:52.923Z - Preenchendo campo de senha
-2026-04-07T20:57:55.541Z - Clicando no botão de submit
-2026-04-07T20:57:55.656Z - ✅ Passou: Deve fazer login como cfc
-2026-04-07T20:58:01.230Z - Iniciando teste
-2026-04-07T20:58:02.561Z - Preenchendo campo de email
-2026-04-07T20:58:02.929Z - Preenchendo campo de senha
-2026-04-07T20:58:04.148Z - Clicando no botão de submit
-2026-04-07T20:58:05.592Z - ✅ Passou: Deve acessar a página de configurações
-2026-04-07T20:58:05.815Z - Iniciando teste
-2026-04-07T20:58:06.716Z - ✅ Passou: Deve exibir informações de configurações
-2026-04-07T20:58:06.860Z - Iniciando teste
-2026-04-07T20:58:12.960Z - ✅ Passou: Deve abrir e fechar modal de Informações do Perfil
-2026-04-07T20:58:13.069Z - Iniciando teste
-2026-04-07T20:58:19.129Z - ✅ Passou: Deve abrir e fechar o modal de Segurança
-2026-04-07T20:58:19.258Z - Iniciando teste
-2026-04-07T20:58:25.284Z - ✅ Passou: Deve abrir e fechar o modal de Excluir Conta
-2026-04-07T20:58:29.632Z - Iniciando teste
-2026-04-07T20:58:31.095Z - Preenchendo campo de email
-2026-04-07T20:58:31.462Z - Preenchendo campo de senha
-2026-04-07T20:58:32.941Z - Clicando no botão de submit
-2026-04-07T20:58:34.689Z - ✅ Passou: Deve acessar a página de créditos
-2026-04-07T20:58:34.827Z - Iniciando teste
-2026-04-07T20:58:35.550Z - ✅ Passou: Deve exibir informações de créditos
-2026-04-07T20:58:40.599Z - Iniciando teste
-2026-04-07T20:58:42.200Z - Preenchendo campo de email
-2026-04-07T20:58:42.551Z - Preenchendo campo de senha
-2026-04-07T20:58:43.801Z - Clicando no botão de submit
-2026-04-07T20:58:44.492Z - ✅ Passou: Deve acessar a página de atividades
-2026-04-07T20:58:44.610Z - Iniciando teste
-2026-04-07T20:58:45.239Z - ✅ Passou: Deve exibir informações de atividades
-2026-04-07T20:58:45.320Z - Iniciando teste
-2026-04-07T20:58:47.452Z - ✅ Passou: Deve selecionar o card Aulas Práticas
-2026-04-07T20:58:55.748Z - Iniciando teste
-2026-04-07T20:58:56.953Z - Preenchendo campo de email
-2026-04-07T20:58:57.320Z - Preenchendo campo de senha
-2026-04-07T20:58:58.560Z - Clicando no botão de submit
-2026-04-07T20:58:59.508Z - ✅ Passou: Deve acessar a página de configurações
-2026-04-07T20:58:59.658Z - Iniciando teste
-2026-04-07T20:59:00.352Z - ✅ Passou: Deve exibir informações de configurações
-2026-04-07T20:59:08.206Z - Iniciando teste
-2026-04-07T20:59:09.265Z - Preenchendo campo de email
-2026-04-07T20:59:09.615Z - Preenchendo campo de senha
-2026-04-07T20:59:10.852Z - Clicando no botão de submit
-2026-04-07T20:59:11.619Z - ✅ Passou: Deve acessar a página de configurações
-2026-04-07T20:59:11.724Z - Iniciando teste
-2026-04-07T20:59:12.347Z - ✅ Passou: Deve exibir informações de configurações
-2026-04-08T11:00:31.521Z - Iniciando teste
-2026-04-08T11:00:36.477Z - Preenchendo campo de email
-2026-04-08T11:00:36.828Z - Preenchendo campo de senha
-2026-04-08T11:00:38.209Z - Clicando no botão de submit
-2026-04-08T11:00:38.321Z - ✅ Passou: Deve fazer login como aluno
-2026-04-08T11:00:38.411Z - Iniciando teste
-2026-04-08T11:00:39.169Z - Preenchendo campo de email
-2026-04-08T11:00:39.504Z - Preenchendo campo de senha
-2026-04-08T11:00:42.062Z - Clicando no botão de submit
-2026-04-08T11:00:42.185Z - ✅ Passou: Deve fazer login como instrutor
-2026-04-08T11:00:42.318Z - Iniciando teste
-2026-04-08T11:00:43.016Z - Preenchendo campo de email
-2026-04-08T11:00:43.361Z - Preenchendo campo de senha
-2026-04-08T11:00:45.640Z - Clicando no botão de submit
-2026-04-08T11:00:45.745Z - ✅ Passou: Deve fazer login como cfc
-2026-04-08T11:00:57.908Z - Iniciando teste
-2026-04-08T11:00:58.804Z - Preenchendo campo de email
-2026-04-08T11:00:59.139Z - Preenchendo campo de senha
-2026-04-08T11:01:00.318Z - Clicando no botão de submit
-2026-04-08T11:01:01.485Z - ✅ Passou: Deve acessar a página de configurações
-2026-04-08T11:01:01.595Z - Iniciando teste
-2026-04-08T11:01:02.427Z - ✅ Passou: Deve exibir informações de configurações
-2026-04-08T11:01:02.504Z - Iniciando teste
-2026-04-08T11:01:08.465Z - ✅ Passou: Deve abrir e fechar modal de Informações do Perfil
-2026-04-08T11:01:08.571Z - Iniciando teste
-2026-04-08T11:01:14.517Z - ✅ Passou: Deve abrir e fechar o modal de Segurança
-2026-04-08T11:01:14.616Z - Iniciando teste
-2026-04-08T11:01:20.615Z - ✅ Passou: Deve abrir e fechar o modal de Excluir Conta
-2026-04-08T11:01:24.705Z - Iniciando teste
-2026-04-08T11:01:27.036Z - Preenchendo campo de email
-2026-04-08T11:01:27.384Z - Preenchendo campo de senha
-2026-04-08T11:01:28.762Z - Clicando no botão de submit
-2026-04-08T11:01:29.852Z - ✅ Passou: Deve acessar a página de créditos
-2026-04-08T11:01:29.979Z - Iniciando teste
-2026-04-08T11:01:30.590Z - ✅ Passou: Deve exibir informações de créditos
-2026-04-08T11:01:36.783Z - Iniciando teste
-2026-04-08T11:01:37.639Z - Preenchendo campo de email
-2026-04-08T11:01:37.987Z - Preenchendo campo de senha
-2026-04-08T11:01:39.033Z - Clicando no botão de submit
-2026-04-08T11:01:39.624Z - ✅ Passou: Deve acessar a página de atividades
-2026-04-08T11:01:39.709Z - Iniciando teste
-2026-04-08T11:01:40.155Z - ✅ Passou: Deve exibir informações de atividades
-2026-04-08T11:01:40.243Z - Iniciando teste
-2026-04-08T11:01:42.587Z - ✅ Passou: Deve selecionar o card Aulas Práticas
-2026-04-08T11:01:47.080Z - Iniciando teste
-2026-04-08T11:01:48.171Z - Preenchendo campo de email
-2026-04-08T11:01:48.509Z - Preenchendo campo de senha
-2026-04-08T11:01:49.554Z - Clicando no botão de submit
-2026-04-08T11:01:50.751Z - ✅ Passou: Deve acessar a página de configurações
-2026-04-08T11:01:50.855Z - Iniciando teste
-2026-04-08T11:01:51.450Z - ✅ Passou: Deve exibir informações de configurações
-2026-04-08T11:01:58.214Z - Iniciando teste
-2026-04-08T11:01:59.148Z - Preenchendo campo de email
-2026-04-08T11:01:59.497Z - Preenchendo campo de senha
-2026-04-08T11:02:00.743Z - Clicando no botão de submit
-2026-04-08T11:02:01.501Z - ✅ Passou: Deve acessar a página de configurações
-2026-04-08T11:02:01.616Z - Iniciando teste
-2026-04-08T11:02:02.266Z - ✅ Passou: Deve exibir informações de configurações
-2026-04-08T11:03:11.710Z - Iniciando teste
-2026-04-08T11:03:14.613Z - Preenchendo campo de email
-2026-04-08T11:03:15.019Z - Preenchendo campo de senha
-2026-04-08T11:03:17.277Z - Clicando no botão de submit
-2026-04-08T11:03:17.416Z - ✅ Passou: Deve fazer login como aluno
-2026-04-08T11:03:17.528Z - Iniciando teste
-2026-04-08T11:03:18.310Z - Preenchendo campo de email
-2026-04-08T11:03:18.660Z - Preenchendo campo de senha
-2026-04-08T11:03:22.531Z - Clicando no botão de submit
-2026-04-08T11:03:22.644Z - ✅ Passou: Deve fazer login como instrutor
-2026-04-08T11:03:22.740Z - Iniciando teste
-2026-04-08T11:03:23.495Z - Preenchendo campo de email
-2026-04-08T11:03:23.830Z - Preenchendo campo de senha
-2026-04-08T11:03:25.954Z - Clicando no botão de submit
-2026-04-08T11:03:26.109Z - ✅ Passou: Deve fazer login como cfc
-2026-04-08T11:03:34.325Z - Iniciando teste
-2026-04-08T11:03:36.106Z - Preenchendo campo de email
-2026-04-08T11:03:36.455Z - Preenchendo campo de senha
-2026-04-08T11:03:37.460Z - Clicando no botão de submit
-2026-04-08T11:03:38.725Z - ✅ Passou: Deve acessar a página de configurações
-2026-04-08T11:03:38.824Z - Iniciando teste
-2026-04-08T11:03:39.639Z - ✅ Passou: Deve exibir informações de configurações
-2026-04-08T11:03:39.737Z - Iniciando teste
-2026-04-08T11:03:45.854Z - ✅ Passou: Deve abrir e fechar modal de Informações do Perfil
-2026-04-08T11:03:45.946Z - Iniciando teste
-2026-04-08T11:03:52.489Z - ✅ Passou: Deve abrir e fechar o modal de Segurança
-2026-04-08T11:03:52.580Z - Iniciando teste
-2026-04-08T11:03:58.516Z - ✅ Passou: Deve abrir e fechar o modal de Excluir Conta
-2026-04-08T11:04:03.690Z - Iniciando teste
-2026-04-08T11:04:05.325Z - Preenchendo campo de email
-2026-04-08T11:04:05.676Z - Preenchendo campo de senha
-2026-04-08T11:04:06.831Z - Clicando no botão de submit
-2026-04-08T11:04:08.438Z - ✅ Passou: Deve acessar a página de créditos
-2026-04-08T11:04:08.547Z - Iniciando teste
-2026-04-08T11:04:09.479Z - ✅ Passou: Deve exibir informações de créditos
-2026-04-08T11:04:12.911Z - Iniciando teste
-2026-04-08T11:04:14.174Z - Preenchendo campo de email
-2026-04-08T11:04:14.524Z - Preenchendo campo de senha
-2026-04-08T11:04:15.213Z - Clicando no botão de submit
-2026-04-08T11:04:15.857Z - ✅ Passou: Deve acessar a página de atividades
-2026-04-08T11:04:15.936Z - Iniciando teste
-2026-04-08T11:04:16.290Z - ✅ Passou: Deve exibir informações de atividades
-2026-04-08T11:04:16.355Z - Iniciando teste
-2026-04-08T11:04:18.316Z - ✅ Passou: Deve selecionar o card Aulas Práticas
-2026-04-08T11:04:23.101Z - Iniciando teste
-2026-04-08T11:04:24.001Z - Preenchendo campo de email
-2026-04-08T11:04:24.358Z - Preenchendo campo de senha
-2026-04-08T11:04:25.484Z - Clicando no botão de submit
-2026-04-08T11:04:26.150Z - ✅ Passou: Deve acessar a página de atividades
-2026-04-08T11:04:26.239Z - Iniciando teste
-2026-04-08T11:04:26.663Z - ✅ Passou: Deve exibir informações de atividades
-2026-04-08T11:04:26.726Z - Iniciando teste
-2026-04-08T11:04:28.025Z - ✅ Passou: Deve selecionar o card Aulas Práticas
-2026-04-08T11:04:32.336Z - Iniciando teste
-2026-04-08T11:04:33.157Z - Preenchendo campo de email
-2026-04-08T11:04:33.492Z - Preenchendo campo de senha
-2026-04-08T11:04:34.285Z - Clicando no botão de submit
-2026-04-08T11:04:35.588Z - ✅ Passou: Deve acessar a página de configurações
-2026-04-08T11:04:35.799Z - Iniciando teste
-2026-04-08T11:04:36.709Z - ✅ Passou: Deve exibir informações de configurações
-2026-04-08T11:04:53.653Z - Iniciando teste
-2026-04-08T11:04:54.700Z - Preenchendo campo de email
-2026-04-08T11:04:55.050Z - Preenchendo campo de senha
-2026-04-08T11:04:55.898Z - Clicando no botão de submit
-2026-04-08T11:04:56.373Z - ✅ Passou: Deve acessar a página de configurações
-2026-04-08T11:04:56.463Z - Iniciando teste
-2026-04-08T11:04:57.195Z - ✅ Passou: Deve exibir informações de configurações
+2026-04-08T20:32:43.556Z - prod - [desconhecido] Preenchendo campo de email
+2026-04-08T20:32:46.311Z - prod - [desconhecido] Preenchendo campo de senha
+2026-04-08T20:32:48.557Z - prod - [desconhecido] Preenchendo campo de email
+2026-04-08T20:32:52.323Z - prod - [desconhecido] Preenchendo campo de senha
+2026-04-08T20:32:54.411Z - prod - [desconhecido] Preenchendo campo de email
+2026-04-08T20:32:57.870Z - prod - [desconhecido] Preenchendo campo de senha
+2026-04-08T20:35:18.114Z - prod - [aluno] Visitando página de login
+2026-04-08T20:35:19.269Z - prod - [aluno] Preenchendo campo de email
+2026-04-08T20:35:22.259Z - prod - [aluno] Preenchendo campo de senha
+2026-04-08T20:35:23.527Z - prod - [aluno] Fazendo login como aluno
+2026-04-08T20:35:25.911Z - prod - [aluno] Visitando página de configurações
+2026-04-08T20:35:27.504Z - prod - [aluno] Verificando URL da página de configurações
+2026-04-08T20:35:30.050Z - prod - [aluno] Visitando página de configurações
+2026-04-08T20:35:31.240Z - prod - [aluno] Verificando exibição do título Configurações
+2026-04-08T20:35:33.078Z - prod - [aluno] Visitando página de configurações
+2026-04-08T20:35:34.235Z - prod - [aluno] Abrindo modal de Informações do Perfil
+2026-04-08T20:35:37.391Z - prod - [aluno] Fechando modal de Informações do Perfil
+2026-04-08T20:35:39.272Z - prod - [aluno] Visitando página de configurações
+2026-04-08T20:35:40.778Z - prod - [aluno] Abrindo modal de Segurança
+2026-04-08T20:35:43.875Z - prod - [aluno] Fechando modal de Segurança
+2026-04-08T20:35:45.662Z - prod - [aluno] Visitando página de configurações
+2026-04-08T20:35:47.132Z - prod - [aluno] Abrindo modal de Excluir Conta
+2026-04-08T20:35:50.272Z - prod - [aluno] Fechando modal de Excluir Conta
+2026-04-08T20:36:26.840Z - prod - [aluno] Visitando página de login
+2026-04-08T20:36:27.976Z - prod - [aluno] Preenchendo campo de email
+2026-04-08T20:36:31.772Z - prod - [aluno] Preenchendo campo de senha
+2026-04-08T20:36:32.740Z - prod - [aluno] Fazendo login como aluno
+2026-04-08T20:36:34.993Z - prod - [aluno] Visitando página de meus créditos
+2026-04-08T20:36:36.692Z - prod - [aluno] Verificando URL da página de meus créditos
+2026-04-08T20:36:38.690Z - prod - [aluno] Visitando página de meus créditos
+2026-04-08T20:36:39.889Z - prod - [aluno] Verificando exibição das informações de créditos
+2026-04-08T20:38:10.973Z - prod - [aluno] Visitando página de login
+2026-04-08T20:38:12.143Z - prod - [aluno] Preenchendo campo de email
+2026-04-08T20:38:15.466Z - prod - [aluno] Preenchendo campo de senha
+2026-04-08T20:38:16.509Z - prod - [aluno] Fazendo login como aluno
+2026-04-08T20:38:18.197Z - prod - [aluno] Visitando página de meus créditos
+2026-04-08T20:38:19.522Z - prod - [aluno] Verificando URL da página de meus créditos
+2026-04-08T20:38:21.468Z - prod - [aluno] Visitando página de meus créditos
+2026-04-08T20:38:22.580Z - prod - [aluno] Verificando exibição das informações de créditos
+2026-04-08T20:38:45.159Z - prod - [aluno] Visitando página de login
+2026-04-08T20:38:46.263Z - prod - [aluno] Preenchendo campo de email
+2026-04-08T20:38:48.520Z - prod - [aluno] Preenchendo campo de senha
+2026-04-08T20:38:49.446Z - prod - [aluno] Fazendo login como aluno
+2026-04-08T20:38:51.033Z - prod - [aluno] Visitando página de minhas atividades
+2026-04-08T20:38:52.047Z - prod - [aluno] Verificando URL da página de minhas atividades
+2026-04-08T20:38:53.522Z - prod - [aluno] Visitando página de minhas atividades
+2026-04-08T20:38:54.391Z - prod - [aluno] Verificando exibição do título Minhas Atividades
+2026-04-08T20:39:03.339Z - prod - [cfc] Visitando página de login
+2026-04-08T20:39:04.477Z - prod - [cfc] Preenchendo campo de email
+2026-04-08T20:39:06.638Z - prod - [cfc] Preenchendo campo de senha
+2026-04-08T20:39:08.173Z - prod - [cfc] Fazendo login como cfc
+2026-04-08T20:39:10.730Z - prod - [cfc] Visitando página de configurações
+2026-04-08T20:39:12.000Z - prod - [cfc] Verificando URL da página de configurações
+2026-04-08T20:39:13.792Z - prod - [cfc] Visitando página de configurações
+2026-04-08T20:39:14.799Z - prod - [cfc] Verificando exibição do título Configurações
+2026-04-08T20:39:16.574Z - prod - [cfc] Visitando página de configurações
+2026-04-08T20:39:18.069Z - prod - [cfc] Abrindo modal de Dados da Autoescola
+2026-04-08T20:39:22.137Z - prod - [cfc] Fechando modal de Dados da Autoescola
+2026-04-08T20:39:25.114Z - prod - [cfc] Visitando página de configurações
+2026-04-08T20:39:26.563Z - prod - [cfc] Abrindo modal de Local de Atuação
+2026-04-08T20:39:30.775Z - prod - [cfc] Fechando modal de Local de Atuação
+2026-04-08T20:39:33.403Z - prod - [cfc] Visitando página de configurações
+2026-04-08T20:39:34.958Z - prod - [cfc] Abrindo modal de Segurança
+2026-04-08T20:39:39.096Z - prod - [cfc] Fechando modal de Segurança
+2026-04-08T20:39:41.567Z - prod - [cfc] Visitando página de configurações
+2026-04-08T20:39:42.938Z - prod - [cfc] Abrindo modal de Excluir Conta
+2026-04-08T20:39:47.167Z - prod - [cfc] Fechando modal de Excluir Conta
+2026-04-08T20:40:00.140Z - prod - [cfc] Visitando página de login
+2026-04-08T20:40:01.243Z - prod - [cfc] Preenchendo campo de email
+2026-04-08T20:40:03.932Z - prod - [cfc] Preenchendo campo de senha
+2026-04-08T20:40:05.462Z - prod - [cfc] Fazendo login como cfc
+2026-04-08T20:40:07.941Z - prod - [cfc] Visitando página do painel da autoescola
+2026-04-08T20:40:09.507Z - prod - [cfc] Verificando URL da página do painel da autoescola
+2026-04-08T20:40:11.875Z - prod - [cfc] Visitando página do painel da autoescola
+2026-04-08T20:40:13.351Z - prod - [cfc] Verificando exibição do título Painel da Autoescola
+2026-04-08T20:40:39.243Z - prod - [instrutor] Visitando página de login
+2026-04-08T20:40:40.480Z - prod - [instrutor] Preenchendo campo de email
+2026-04-08T20:40:44.243Z - prod - [instrutor] Preenchendo campo de senha
+2026-04-08T20:40:45.428Z - prod - [instrutor] Fazendo login como instrutor
+2026-04-08T20:40:47.584Z - prod - [instrutor] Visitando página de configurações
+2026-04-08T20:40:48.856Z - prod - [instrutor] Verificando URL da página de configurações
+2026-04-08T20:40:50.767Z - prod - [instrutor] Visitando página de configurações
+2026-04-08T20:40:51.965Z - prod - [instrutor] Verificando exibição do título Configurações
+2026-04-08T20:40:54.047Z - prod - [instrutor] Visitando página de configurações
+2026-04-08T20:40:55.798Z - prod - [instrutor] Abrindo modal de Dados do Instrutor
+2026-04-08T20:40:58.987Z - prod - [instrutor] Fechando modal de Dados do Instrutor
+2026-04-08T20:41:01.043Z - prod - [instrutor] Visitando página de configurações
+2026-04-08T20:41:02.452Z - prod - [instrutor] Abrindo modal de Meus CFCs
+2026-04-08T20:41:05.865Z - prod - [instrutor] Fechando modal de Meus CFCs
+2026-04-08T20:41:07.907Z - prod - [instrutor] Visitando página de configurações
+2026-04-08T20:41:09.645Z - prod - [instrutor] Abrindo modal de Local de Atuação
+2026-04-08T20:41:12.904Z - prod - [instrutor] Fechando modal de Local de Atuação
+2026-04-08T20:41:14.878Z - prod - [instrutor] Visitando página de configurações
+2026-04-08T20:41:16.269Z - prod - [instrutor] Abrindo modal de Segurança
+2026-04-08T20:41:19.569Z - prod - [instrutor] Fechando modal de Segurança
+2026-04-08T20:41:21.588Z - prod - [instrutor] Visitando página de configurações
+2026-04-08T20:41:23.293Z - prod - [instrutor] Abrindo modal de Excluir Conta
+2026-04-08T20:41:26.590Z - prod - [instrutor] Fechando modal de Excluir Conta
+2026-04-08T20:42:08.140Z - prod - [instrutor] Visitando página de login
+2026-04-08T20:42:09.484Z - prod - [instrutor] Preenchendo campo de email
+2026-04-08T20:42:12.168Z - prod - [instrutor] Preenchendo campo de senha
+2026-04-08T20:42:13.466Z - prod - [instrutor] Fazendo login como instrutor
+2026-04-08T20:42:16.011Z - prod - [instrutor] Visitando página de meu calendário prático
+2026-04-08T20:42:17.221Z - prod - [instrutor] Verificando URL da página de meu calendário prático
+2026-04-08T20:42:19.039Z - prod - [instrutor] Visitando página de meu calendário prático
+2026-04-08T20:42:20.244Z - prod - [instrutor] Verificando exibição do título Meu Calendário Prático
