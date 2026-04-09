@@ -1,0 +1,124 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 2,
+    "passes": 2,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-04-09T14:11:03.756Z",
+    "end": "2026-04-09T14:11:19.279Z",
+    "duration": 15523,
+    "testsRegistered": 2,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "9cc190e3-f2df-4a7b-b696-5a6c79bcc9d7",
+      "title": "",
+      "fullFile": "cypress\\e2e\\aluno\\minhas-atividades.cy.js",
+      "file": "cypress\\e2e\\aluno\\minhas-atividades.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "4b54b17a-c8fe-4758-b886-2ea052be4f12",
+          "title": "Minhas Atividades - Aluno",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Deve acessar a página de atividades",
+              "fullTitle": "Minhas Atividades - Aluno Deve acessar a página de atividades",
+              "timedOut": null,
+              "duration": 12286,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.url().should('include', '/minhas-atividades');\ncy.step('Verificando URL da página de minhas atividades');",
+              "err": {},
+              "uuid": "02d0b8f9-aeb5-4fca-baba-4d27e509ae6a",
+              "parentUUID": "4b54b17a-c8fe-4758-b886-2ea052be4f12",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve exibir informações de atividades",
+              "fullTitle": "Minhas Atividades - Aluno Deve exibir informações de atividades",
+              "timedOut": null,
+              "duration": 3076,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.contains('h1', 'Minhas Atividades').should('be.visible');\ncy.step('Verificando exibição do título Minhas Atividades');",
+              "err": {},
+              "uuid": "85637aa1-c778-44e5-875a-cd6c739f415a",
+              "parentUUID": "4b54b17a-c8fe-4758-b886-2ea052be4f12",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "02d0b8f9-aeb5-4fca-baba-4d27e509ae6a",
+            "85637aa1-c778-44e5-875a-cd6c739f415a"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 15362,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

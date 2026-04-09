@@ -1,106 +1,176 @@
-2026-04-08T20:32:43.556Z - prod - [desconhecido] Preenchendo campo de email
-2026-04-08T20:32:46.311Z - prod - [desconhecido] Preenchendo campo de senha
-2026-04-08T20:32:48.557Z - prod - [desconhecido] Preenchendo campo de email
-2026-04-08T20:32:52.323Z - prod - [desconhecido] Preenchendo campo de senha
-2026-04-08T20:32:54.411Z - prod - [desconhecido] Preenchendo campo de email
-2026-04-08T20:32:57.870Z - prod - [desconhecido] Preenchendo campo de senha
-2026-04-08T20:35:18.114Z - prod - [aluno] Visitando página de login
-2026-04-08T20:35:19.269Z - prod - [aluno] Preenchendo campo de email
-2026-04-08T20:35:22.259Z - prod - [aluno] Preenchendo campo de senha
-2026-04-08T20:35:23.527Z - prod - [aluno] Fazendo login como aluno
-2026-04-08T20:35:25.911Z - prod - [aluno] Visitando página de configurações
-2026-04-08T20:35:27.504Z - prod - [aluno] Verificando URL da página de configurações
-2026-04-08T20:35:30.050Z - prod - [aluno] Visitando página de configurações
-2026-04-08T20:35:31.240Z - prod - [aluno] Verificando exibição do título Configurações
-2026-04-08T20:35:33.078Z - prod - [aluno] Visitando página de configurações
-2026-04-08T20:35:34.235Z - prod - [aluno] Abrindo modal de Informações do Perfil
-2026-04-08T20:35:37.391Z - prod - [aluno] Fechando modal de Informações do Perfil
-2026-04-08T20:35:39.272Z - prod - [aluno] Visitando página de configurações
-2026-04-08T20:35:40.778Z - prod - [aluno] Abrindo modal de Segurança
-2026-04-08T20:35:43.875Z - prod - [aluno] Fechando modal de Segurança
-2026-04-08T20:35:45.662Z - prod - [aluno] Visitando página de configurações
-2026-04-08T20:35:47.132Z - prod - [aluno] Abrindo modal de Excluir Conta
-2026-04-08T20:35:50.272Z - prod - [aluno] Fechando modal de Excluir Conta
-2026-04-08T20:36:26.840Z - prod - [aluno] Visitando página de login
-2026-04-08T20:36:27.976Z - prod - [aluno] Preenchendo campo de email
-2026-04-08T20:36:31.772Z - prod - [aluno] Preenchendo campo de senha
-2026-04-08T20:36:32.740Z - prod - [aluno] Fazendo login como aluno
-2026-04-08T20:36:34.993Z - prod - [aluno] Visitando página de meus créditos
-2026-04-08T20:36:36.692Z - prod - [aluno] Verificando URL da página de meus créditos
-2026-04-08T20:36:38.690Z - prod - [aluno] Visitando página de meus créditos
-2026-04-08T20:36:39.889Z - prod - [aluno] Verificando exibição das informações de créditos
-2026-04-08T20:38:10.973Z - prod - [aluno] Visitando página de login
-2026-04-08T20:38:12.143Z - prod - [aluno] Preenchendo campo de email
-2026-04-08T20:38:15.466Z - prod - [aluno] Preenchendo campo de senha
-2026-04-08T20:38:16.509Z - prod - [aluno] Fazendo login como aluno
-2026-04-08T20:38:18.197Z - prod - [aluno] Visitando página de meus créditos
-2026-04-08T20:38:19.522Z - prod - [aluno] Verificando URL da página de meus créditos
-2026-04-08T20:38:21.468Z - prod - [aluno] Visitando página de meus créditos
-2026-04-08T20:38:22.580Z - prod - [aluno] Verificando exibição das informações de créditos
-2026-04-08T20:38:45.159Z - prod - [aluno] Visitando página de login
-2026-04-08T20:38:46.263Z - prod - [aluno] Preenchendo campo de email
-2026-04-08T20:38:48.520Z - prod - [aluno] Preenchendo campo de senha
-2026-04-08T20:38:49.446Z - prod - [aluno] Fazendo login como aluno
-2026-04-08T20:38:51.033Z - prod - [aluno] Visitando página de minhas atividades
-2026-04-08T20:38:52.047Z - prod - [aluno] Verificando URL da página de minhas atividades
-2026-04-08T20:38:53.522Z - prod - [aluno] Visitando página de minhas atividades
-2026-04-08T20:38:54.391Z - prod - [aluno] Verificando exibição do título Minhas Atividades
-2026-04-08T20:39:03.339Z - prod - [cfc] Visitando página de login
-2026-04-08T20:39:04.477Z - prod - [cfc] Preenchendo campo de email
-2026-04-08T20:39:06.638Z - prod - [cfc] Preenchendo campo de senha
-2026-04-08T20:39:08.173Z - prod - [cfc] Fazendo login como cfc
-2026-04-08T20:39:10.730Z - prod - [cfc] Visitando página de configurações
-2026-04-08T20:39:12.000Z - prod - [cfc] Verificando URL da página de configurações
-2026-04-08T20:39:13.792Z - prod - [cfc] Visitando página de configurações
-2026-04-08T20:39:14.799Z - prod - [cfc] Verificando exibição do título Configurações
-2026-04-08T20:39:16.574Z - prod - [cfc] Visitando página de configurações
-2026-04-08T20:39:18.069Z - prod - [cfc] Abrindo modal de Dados da Autoescola
-2026-04-08T20:39:22.137Z - prod - [cfc] Fechando modal de Dados da Autoescola
-2026-04-08T20:39:25.114Z - prod - [cfc] Visitando página de configurações
-2026-04-08T20:39:26.563Z - prod - [cfc] Abrindo modal de Local de Atuação
-2026-04-08T20:39:30.775Z - prod - [cfc] Fechando modal de Local de Atuação
-2026-04-08T20:39:33.403Z - prod - [cfc] Visitando página de configurações
-2026-04-08T20:39:34.958Z - prod - [cfc] Abrindo modal de Segurança
-2026-04-08T20:39:39.096Z - prod - [cfc] Fechando modal de Segurança
-2026-04-08T20:39:41.567Z - prod - [cfc] Visitando página de configurações
-2026-04-08T20:39:42.938Z - prod - [cfc] Abrindo modal de Excluir Conta
-2026-04-08T20:39:47.167Z - prod - [cfc] Fechando modal de Excluir Conta
-2026-04-08T20:40:00.140Z - prod - [cfc] Visitando página de login
-2026-04-08T20:40:01.243Z - prod - [cfc] Preenchendo campo de email
-2026-04-08T20:40:03.932Z - prod - [cfc] Preenchendo campo de senha
-2026-04-08T20:40:05.462Z - prod - [cfc] Fazendo login como cfc
-2026-04-08T20:40:07.941Z - prod - [cfc] Visitando página do painel da autoescola
-2026-04-08T20:40:09.507Z - prod - [cfc] Verificando URL da página do painel da autoescola
-2026-04-08T20:40:11.875Z - prod - [cfc] Visitando página do painel da autoescola
-2026-04-08T20:40:13.351Z - prod - [cfc] Verificando exibição do título Painel da Autoescola
-2026-04-08T20:40:39.243Z - prod - [instrutor] Visitando página de login
-2026-04-08T20:40:40.480Z - prod - [instrutor] Preenchendo campo de email
-2026-04-08T20:40:44.243Z - prod - [instrutor] Preenchendo campo de senha
-2026-04-08T20:40:45.428Z - prod - [instrutor] Fazendo login como instrutor
-2026-04-08T20:40:47.584Z - prod - [instrutor] Visitando página de configurações
-2026-04-08T20:40:48.856Z - prod - [instrutor] Verificando URL da página de configurações
-2026-04-08T20:40:50.767Z - prod - [instrutor] Visitando página de configurações
-2026-04-08T20:40:51.965Z - prod - [instrutor] Verificando exibição do título Configurações
-2026-04-08T20:40:54.047Z - prod - [instrutor] Visitando página de configurações
-2026-04-08T20:40:55.798Z - prod - [instrutor] Abrindo modal de Dados do Instrutor
-2026-04-08T20:40:58.987Z - prod - [instrutor] Fechando modal de Dados do Instrutor
-2026-04-08T20:41:01.043Z - prod - [instrutor] Visitando página de configurações
-2026-04-08T20:41:02.452Z - prod - [instrutor] Abrindo modal de Meus CFCs
-2026-04-08T20:41:05.865Z - prod - [instrutor] Fechando modal de Meus CFCs
-2026-04-08T20:41:07.907Z - prod - [instrutor] Visitando página de configurações
-2026-04-08T20:41:09.645Z - prod - [instrutor] Abrindo modal de Local de Atuação
-2026-04-08T20:41:12.904Z - prod - [instrutor] Fechando modal de Local de Atuação
-2026-04-08T20:41:14.878Z - prod - [instrutor] Visitando página de configurações
-2026-04-08T20:41:16.269Z - prod - [instrutor] Abrindo modal de Segurança
-2026-04-08T20:41:19.569Z - prod - [instrutor] Fechando modal de Segurança
-2026-04-08T20:41:21.588Z - prod - [instrutor] Visitando página de configurações
-2026-04-08T20:41:23.293Z - prod - [instrutor] Abrindo modal de Excluir Conta
-2026-04-08T20:41:26.590Z - prod - [instrutor] Fechando modal de Excluir Conta
-2026-04-08T20:42:08.140Z - prod - [instrutor] Visitando página de login
-2026-04-08T20:42:09.484Z - prod - [instrutor] Preenchendo campo de email
-2026-04-08T20:42:12.168Z - prod - [instrutor] Preenchendo campo de senha
-2026-04-08T20:42:13.466Z - prod - [instrutor] Fazendo login como instrutor
-2026-04-08T20:42:16.011Z - prod - [instrutor] Visitando página de meu calendário prático
-2026-04-08T20:42:17.221Z - prod - [instrutor] Verificando URL da página de meu calendário prático
-2026-04-08T20:42:19.039Z - prod - [instrutor] Visitando página de meu calendário prático
-2026-04-08T20:42:20.244Z - prod - [instrutor] Verificando exibição do título Meu Calendário Prático
+2026-04-09T14:09:10.421Z - dev - [desconhecido] Iniciando teste
+2026-04-09T14:09:12.486Z - dev - [desconhecido] Acessando a home da Plataforma CNH do Brasil
+2026-04-09T14:09:14.543Z - dev - [desconhecido] Verificando exibição do título Jornada na home da Plataforma CNH do Brasil
+2026-04-09T14:09:16.029Z - dev - ✅ Passou: Deve exibir home da Plataforma CNH do Brasil
+2026-04-09T14:09:16.123Z - dev - [desconhecido] Iniciando teste
+2026-04-09T14:09:19.293Z - dev - [desconhecido] Acessando a home da Plataforma CNH do Brasil
+2026-04-09T14:09:23.831Z - dev - [desconhecido] Verificando navegação e exibição da página "Como Funciona"
+2026-04-09T14:09:25.964Z - dev - ✅ Passou: Deve acessar a página de "Como Funciona"
+2026-04-09T14:09:28.210Z - dev - [desconhecido] Iniciando teste
+2026-04-09T14:09:30.420Z - dev - [desconhecido] Acessando a home da Plataforma CNH do Brasil
+2026-04-09T14:09:32.230Z - dev - [desconhecido] Verificando exibição do título Jornada na home da Plataforma CNH do Brasil
+2026-04-09T14:09:33.583Z - dev - ✅ Passou: Deve exibir home da Plataforma CNH do Brasil
+2026-04-09T14:09:33.703Z - dev - [desconhecido] Iniciando teste
+2026-04-09T14:09:34.354Z - dev - [desconhecido] Acessando a home da Plataforma CNH do Brasil
+2026-04-09T14:09:37.649Z - dev - [desconhecido] Verificando navegação e exibição da página "Conheça a CRIAR"
+2026-04-09T14:09:40.661Z - dev - ✅ Passou: Deve acessar a página de "Conheça a Criar"
+2026-04-09T14:09:42.914Z - dev - [desconhecido] Iniciando teste
+2026-04-09T14:09:44.093Z - dev - ✅ Passou: Teste simples - apenas visita a página
+2026-04-09T14:09:44.155Z - dev - [desconhecido] Iniciando teste
+2026-04-09T14:09:45.197Z - dev - [desconhecido] Preenchendo campo de email
+2026-04-09T14:09:48.265Z - dev - [desconhecido] Preenchendo campo de senha
+2026-04-09T14:09:49.779Z - dev - ✅ Passou: Deve fazer login como aluno
+2026-04-09T14:09:49.858Z - dev - [desconhecido] Iniciando teste
+2026-04-09T14:09:50.849Z - dev - [desconhecido] Preenchendo campo de email
+2026-04-09T14:09:53.011Z - dev - [desconhecido] Preenchendo campo de senha
+2026-04-09T14:09:54.085Z - dev - ✅ Passou: Deve fazer login como instrutor
+2026-04-09T14:09:54.146Z - dev - [desconhecido] Iniciando teste
+2026-04-09T14:09:57.299Z - dev - [desconhecido] Preenchendo campo de email
+2026-04-09T14:09:59.940Z - dev - [desconhecido] Preenchendo campo de senha
+2026-04-09T14:10:01.442Z - dev - ✅ Passou: Deve fazer login como cfc
+2026-04-09T14:10:03.576Z - dev - [aluno] Iniciando teste
+2026-04-09T14:10:07.168Z - dev - [aluno] Visitando página de login
+2026-04-09T14:10:08.126Z - dev - [aluno] Preenchendo campo de email
+2026-04-09T14:10:10.375Z - dev - [aluno] Preenchendo campo de senha
+2026-04-09T14:10:11.631Z - dev - [aluno] Fazendo login como aluno
+2026-04-09T14:10:14.277Z - dev - [aluno] Visitando página de configurações
+2026-04-09T14:10:15.575Z - dev - [aluno] Verificando URL da página de configurações
+2026-04-09T14:10:16.621Z - dev - ✅ Passou: Deve acessar a página de configurações
+2026-04-09T14:10:16.701Z - dev - [aluno] Iniciando teste
+2026-04-09T14:10:19.809Z - dev - [aluno] Visitando página de configurações
+2026-04-09T14:10:20.798Z - dev - [aluno] Verificando exibição do título Configurações
+2026-04-09T14:10:21.756Z - dev - ✅ Passou: Deve exibir informações de configurações
+2026-04-09T14:10:21.828Z - dev - [aluno] Iniciando teste
+2026-04-09T14:10:22.736Z - dev - [aluno] Visitando página de configurações
+2026-04-09T14:10:23.884Z - dev - [aluno] Abrindo modal de Informações do Perfil
+2026-04-09T14:10:26.900Z - dev - [aluno] Fechando modal de Informações do Perfil
+2026-04-09T14:10:27.792Z - dev - ✅ Passou: Deve abrir e fechar modal de Informações do Perfil
+2026-04-09T14:10:27.866Z - dev - [aluno] Iniciando teste
+2026-04-09T14:10:28.788Z - dev - [aluno] Visitando página de configurações
+2026-04-09T14:10:29.904Z - dev - [aluno] Abrindo modal de Segurança
+2026-04-09T14:10:32.914Z - dev - [aluno] Fechando modal de Segurança
+2026-04-09T14:10:33.789Z - dev - ✅ Passou: Deve abrir e fechar o modal de Segurança
+2026-04-09T14:10:33.881Z - dev - [aluno] Iniciando teste
+2026-04-09T14:10:35.974Z - dev - [aluno] Visitando página de configurações
+2026-04-09T14:10:37.080Z - dev - [aluno] Abrindo modal de Excluir Conta
+2026-04-09T14:10:40.134Z - dev - [aluno] Fechando modal de Excluir Conta
+2026-04-09T14:10:41.098Z - dev - ✅ Passou: Deve abrir e fechar o modal de Excluir Conta
+2026-04-09T14:10:43.207Z - dev - [aluno] Iniciando teste
+2026-04-09T14:10:47.450Z - dev - [aluno] Visitando página de login
+2026-04-09T14:10:48.494Z - dev - [aluno] Preenchendo campo de email
+2026-04-09T14:10:50.946Z - dev - [aluno] Preenchendo campo de senha
+2026-04-09T14:10:52.271Z - dev - [aluno] Fazendo login como aluno
+2026-04-09T14:10:54.473Z - dev - [aluno] Visitando página de meus créditos
+2026-04-09T14:10:56.306Z - dev - [aluno] Verificando URL da página de meus créditos
+2026-04-09T14:10:57.310Z - dev - ✅ Passou: Deve acessar a página de créditos
+2026-04-09T14:10:57.449Z - dev - [aluno] Iniciando teste
+2026-04-09T14:10:59.610Z - dev - [aluno] Visitando página de meus créditos
+2026-04-09T14:11:00.665Z - dev - [aluno] Verificando exibição das informações de créditos
+2026-04-09T14:11:01.688Z - dev - ✅ Passou: Deve exibir informações de créditos
+2026-04-09T14:11:03.816Z - dev - [aluno] Iniciando teste
+2026-04-09T14:11:07.314Z - dev - [aluno] Visitando página de login
+2026-04-09T14:11:08.246Z - dev - [aluno] Preenchendo campo de email
+2026-04-09T14:11:10.931Z - dev - [aluno] Preenchendo campo de senha
+2026-04-09T14:11:12.229Z - dev - [aluno] Fazendo login como aluno
+2026-04-09T14:11:13.721Z - dev - [aluno] Visitando página de minhas atividades
+2026-04-09T14:11:14.892Z - dev - [aluno] Verificando URL da página de minhas atividades
+2026-04-09T14:11:16.082Z - dev - ✅ Passou: Deve acessar a página de atividades
+2026-04-09T14:11:16.162Z - dev - [aluno] Iniciando teste
+2026-04-09T14:11:16.867Z - dev - [aluno] Visitando página de minhas atividades
+2026-04-09T14:11:18.114Z - dev - [aluno] Verificando exibição do título Minhas Atividades
+2026-04-09T14:11:19.235Z - dev - ✅ Passou: Deve exibir informações de atividades
+2026-04-09T14:11:21.387Z - dev - [aluno] Iniciando teste
+2026-04-09T14:11:24.416Z - dev - ✅ Passou: Deve acessar o link de login
+2026-04-09T14:11:26.495Z - dev - [cfc] Iniciando teste
+2026-04-09T14:11:29.311Z - dev - [cfc] Visitando página de login
+2026-04-09T14:11:30.232Z - dev - [cfc] Preenchendo campo de email
+2026-04-09T14:11:34.901Z - dev - [cfc] Preenchendo campo de senha
+2026-04-09T14:11:36.355Z - dev - [cfc] Fazendo login como cfc
+2026-04-09T14:11:38.687Z - dev - [cfc] Visitando página de configurações
+2026-04-09T14:11:40.067Z - dev - [cfc] Verificando URL da página de configurações
+2026-04-09T14:11:40.994Z - dev - ✅ Passou: Deve acessar a página de configurações
+2026-04-09T14:11:41.109Z - dev - [cfc] Iniciando teste
+2026-04-09T14:11:42.091Z - dev - [cfc] Visitando página de configurações
+2026-04-09T14:11:43.093Z - dev - [cfc] Verificando exibição do título Configurações
+2026-04-09T14:11:44.048Z - dev - ✅ Passou: Deve exibir informações de configurações
+2026-04-09T14:11:44.114Z - dev - [cfc] Iniciando teste
+2026-04-09T14:11:44.914Z - dev - [cfc] Visitando página de configurações
+2026-04-09T14:11:46.054Z - dev - [cfc] Abrindo modal de Dados da Autoescola
+2026-04-09T14:11:50.069Z - dev - [cfc] Fechando modal de Dados da Autoescola
+2026-04-09T14:11:51.048Z - dev - ✅ Passou: Deve abrir e fechar modal de Dados da Autoescola
+2026-04-09T14:11:51.141Z - dev - [cfc] Iniciando teste
+2026-04-09T14:11:53.293Z - dev - [cfc] Visitando página de configurações
+2026-04-09T14:11:54.468Z - dev - [cfc] Abrindo modal de Local de Atuação
+2026-04-09T14:11:58.415Z - dev - [cfc] Fechando modal de Local de Atuação
+2026-04-09T14:11:59.409Z - dev - ✅ Passou: Deve abrir e fechar o modal de Local de Atuação
+2026-04-09T14:11:59.475Z - dev - [cfc] Iniciando teste
+2026-04-09T14:12:01.416Z - dev - [cfc] Visitando página de configurações
+2026-04-09T14:12:02.592Z - dev - [cfc] Abrindo modal de Segurança
+2026-04-09T14:12:06.691Z - dev - [cfc] Fechando modal de Segurança
+2026-04-09T14:12:07.629Z - dev - ✅ Passou: Deve abrir e fechar o modal de Segurança
+2026-04-09T14:12:07.727Z - dev - [cfc] Iniciando teste
+2026-04-09T14:12:08.750Z - dev - [cfc] Visitando página de configurações
+2026-04-09T14:12:09.889Z - dev - [cfc] Abrindo modal de Excluir Conta
+2026-04-09T14:12:13.962Z - dev - [cfc] Fechando modal de Excluir Conta
+2026-04-09T14:12:14.935Z - dev - ✅ Passou: Deve abrir e fechar o modal de Excluir Conta
+2026-04-09T14:12:17.034Z - dev - [cfc] Iniciando teste
+2026-04-09T14:12:27.275Z - dev - [cfc] Visitando página de login
+2026-04-09T14:12:28.165Z - dev - [cfc] Preenchendo campo de email
+2026-04-09T14:12:32.643Z - dev - [cfc] Preenchendo campo de senha
+2026-04-09T14:12:34.027Z - dev - [cfc] Fazendo login como cfc
+2026-04-09T14:12:37.274Z - dev - [cfc] Visitando página do painel da autoescola
+2026-04-09T14:12:38.659Z - dev - [cfc] Verificando URL da página do painel da autoescola
+2026-04-09T14:12:39.961Z - dev - ✅ Passou: Deve acessar a página do Painel da Autoescola
+2026-04-09T14:12:40.058Z - dev - [cfc] Iniciando teste
+2026-04-09T14:12:40.981Z - dev - [cfc] Visitando página do painel da autoescola
+2026-04-09T14:12:42.303Z - dev - [cfc] Verificando exibição do título Painel da Autoescola
+2026-04-09T14:12:43.594Z - dev - ✅ Passou: Deve exibir informações do Painel da Autoescola
+2026-04-09T14:12:45.727Z - dev - [instrutor] Iniciando teste
+2026-04-09T14:12:49.023Z - dev - [instrutor] Visitando página de login
+2026-04-09T14:12:50.084Z - dev - [instrutor] Preenchendo campo de email
+2026-04-09T14:12:53.314Z - dev - [instrutor] Preenchendo campo de senha
+2026-04-09T14:12:54.371Z - dev - [instrutor] Fazendo login como instrutor
+2026-04-09T14:12:56.328Z - dev - [instrutor] Visitando página de configurações
+2026-04-09T14:12:57.727Z - dev - [instrutor] Verificando URL da página de configurações
+2026-04-09T14:12:58.741Z - dev - ✅ Passou: Deve acessar a página de configurações
+2026-04-09T14:12:58.830Z - dev - [instrutor] Iniciando teste
+2026-04-09T14:13:01.244Z - dev - [instrutor] Visitando página de configurações
+2026-04-09T14:13:02.268Z - dev - [instrutor] Verificando exibição do título Configurações
+2026-04-09T14:13:03.265Z - dev - ✅ Passou: Deve exibir informações de configurações
+2026-04-09T14:13:03.345Z - dev - [instrutor] Iniciando teste
+2026-04-09T14:13:04.257Z - dev - [instrutor] Visitando página de configurações
+2026-04-09T14:13:05.442Z - dev - [instrutor] Abrindo modal de Dados do Instrutor
+2026-04-09T14:13:08.529Z - dev - [instrutor] Fechando modal de Dados do Instrutor
+2026-04-09T14:13:09.538Z - dev - ✅ Passou: Deve abrir e fechar modal de Dados do Instrutor
+2026-04-09T14:13:09.620Z - dev - [instrutor] Iniciando teste
+2026-04-09T14:13:10.630Z - dev - [instrutor] Visitando página de configurações
+2026-04-09T14:13:11.789Z - dev - [instrutor] Abrindo modal de Meus CFCs
+2026-04-09T14:13:14.834Z - dev - [instrutor] Fechando modal de Meus CFCs
+2026-04-09T14:13:15.777Z - dev - ✅ Passou: Deve abrir e fechar o Meus CFCs
+2026-04-09T14:13:15.891Z - dev - [instrutor] Iniciando teste
+2026-04-09T14:13:21.954Z - dev - [instrutor] Visitando página de configurações
+2026-04-09T14:13:23.160Z - dev - [instrutor] Abrindo modal de Local de Atuação
+2026-04-09T14:13:26.198Z - dev - [instrutor] Fechando modal de Local de Atuação
+2026-04-09T14:13:27.266Z - dev - ✅ Passou: Deve abrir e fechar o modal Local de Atuação
+2026-04-09T14:13:27.364Z - dev - [instrutor] Iniciando teste
+2026-04-09T14:13:28.660Z - dev - [instrutor] Visitando página de configurações
+2026-04-09T14:13:29.902Z - dev - [instrutor] Abrindo modal de Segurança
+2026-04-09T14:13:32.938Z - dev - [instrutor] Fechando modal de Segurança
+2026-04-09T14:13:33.920Z - dev - ✅ Passou: Deve abrir e fechar o modal de Segurança
+2026-04-09T14:13:34.009Z - dev - [instrutor] Iniciando teste
+2026-04-09T14:13:35.528Z - dev - [instrutor] Visitando página de configurações
+2026-04-09T14:13:36.789Z - dev - [instrutor] Abrindo modal de Excluir Conta
+2026-04-09T14:13:39.888Z - dev - [instrutor] Fechando modal de Excluir Conta
+2026-04-09T14:13:40.922Z - dev - ✅ Passou: Deve abrir e fechar o modal de Excluir Conta
+2026-04-09T14:13:43.000Z - dev - [instrutor] Iniciando teste
+2026-04-09T14:13:48.185Z - dev - [instrutor] Visitando página de login
+2026-04-09T14:13:49.184Z - dev - [instrutor] Preenchendo campo de email
+2026-04-09T14:13:51.366Z - dev - [instrutor] Preenchendo campo de senha
+2026-04-09T14:13:52.461Z - dev - [instrutor] Fazendo login como instrutor
+2026-04-09T14:13:54.284Z - dev - [instrutor] Visitando página de meu calendário prático
+2026-04-09T14:13:55.338Z - dev - [instrutor] Verificando URL da página de meu calendário prático
+2026-04-09T14:13:56.426Z - dev - ✅ Passou: Deve acessar a página de Meu Calendário Prático
+2026-04-09T14:13:56.483Z - dev - [instrutor] Iniciando teste
+2026-04-09T14:13:57.258Z - dev - [instrutor] Visitando página de meu calendário prático
+2026-04-09T14:13:58.266Z - dev - [instrutor] Verificando exibição do título Meu Calendário Prático
+2026-04-09T14:13:59.260Z - dev - ✅ Passou: Deve exibir informações do Meu Calendário Prático

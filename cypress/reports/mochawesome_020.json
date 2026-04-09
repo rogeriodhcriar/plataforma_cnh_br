@@ -1,0 +1,219 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 7,
+    "passes": 7,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-04-09T14:12:45.680Z",
+    "end": "2026-04-09T14:13:40.974Z",
+    "duration": 55294,
+    "testsRegistered": 7,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "51bea773-dd47-4fc3-bbe4-ec6f33bb17a3",
+      "title": "",
+      "fullFile": "cypress\\e2e\\instrutor\\configuracao.cy.js",
+      "file": "cypress\\e2e\\instrutor\\configuracao.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "a26ec4e0-f332-4a83-b784-19784c0624f9",
+          "title": "Configurações - Instrutor",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Deve acessar a página de configurações",
+              "fullTitle": "Configurações - Instrutor Deve acessar a página de configurações",
+              "timedOut": null,
+              "duration": 13012,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.url().should('include', '/configuracoes');\ncy.step('Verificando URL da página de configurações');",
+              "err": {},
+              "uuid": "ea5796cd-07d0-483a-9d9e-4dc60b3c5e88",
+              "parentUUID": "a26ec4e0-f332-4a83-b784-19784c0624f9",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve exibir informações de configurações",
+              "fullTitle": "Configurações - Instrutor Deve exibir informações de configurações",
+              "timedOut": null,
+              "duration": 4475,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.contains('h1', 'Configurações').should('be.visible');\ncy.step('Verificando exibição do título Configurações');",
+              "err": {},
+              "uuid": "720db61a-85e5-433a-a1dd-5cb0aa573dd5",
+              "parentUUID": "a26ec4e0-f332-4a83-b784-19784c0624f9",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve abrir e fechar modal de Dados do Instrutor",
+              "fullTitle": "Configurações - Instrutor Deve abrir e fechar modal de Dados do Instrutor",
+              "timedOut": null,
+              "duration": 6172,
+              "state": "passed",
+              "speed": "medium",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.contains('h3', 'Dados do Instrutor').parents('.group').within(() => {\n  cy.get('button').first().click();\n});\ncy.step('Abrindo modal de Dados do Instrutor');\ncy.wait(2000);\ncy.get('body').click(0, 0);\ncy.step('Fechando modal de Dados do Instrutor');",
+              "err": {},
+              "uuid": "99e3b0fd-61f8-463a-9c45-67d97d1fea8d",
+              "parentUUID": "a26ec4e0-f332-4a83-b784-19784c0624f9",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve abrir e fechar o Meus CFCs",
+              "fullTitle": "Configurações - Instrutor Deve abrir e fechar o Meus CFCs",
+              "timedOut": null,
+              "duration": 6195,
+              "state": "passed",
+              "speed": "medium",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.contains('h3', 'Meus CFCs').parents('.group').within(() => {\n  cy.get('button').first().click();\n});\ncy.step('Abrindo modal de Meus CFCs');\ncy.wait(2000);\ncy.get('body').click(0, 0);\ncy.step('Fechando modal de Meus CFCs');",
+              "err": {},
+              "uuid": "77102e3c-92cf-4a5c-a1f8-5b9e9dc77a2a",
+              "parentUUID": "a26ec4e0-f332-4a83-b784-19784c0624f9",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve abrir e fechar o modal Local de Atuação",
+              "fullTitle": "Configurações - Instrutor Deve abrir e fechar o modal Local de Atuação",
+              "timedOut": null,
+              "duration": 11392,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.contains('h3', 'Local de Atuação').parents('.group').within(() => {\n  cy.get('button').first().click();\n});\ncy.step('Abrindo modal de Local de Atuação');\ncy.wait(2000);\ncy.get('body').click(0, 0);\ncy.step('Fechando modal de Local de Atuação');",
+              "err": {},
+              "uuid": "ba295f1f-8a5c-49b0-80b9-2f744d91322d",
+              "parentUUID": "a26ec4e0-f332-4a83-b784-19784c0624f9",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve abrir e fechar o modal de Segurança",
+              "fullTitle": "Configurações - Instrutor Deve abrir e fechar o modal de Segurança",
+              "timedOut": null,
+              "duration": 6599,
+              "state": "passed",
+              "speed": "medium",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.contains('h3', 'Segurança').parents('.group').within(() => {\n  cy.get('button').first().click();\n});\ncy.step('Abrindo modal de Segurança');\ncy.wait(2000);\ncy.get('body').click(0, 0);\ncy.step('Fechando modal de Segurança');",
+              "err": {},
+              "uuid": "d6f14781-c585-4db4-a006-1572b5ba19e2",
+              "parentUUID": "a26ec4e0-f332-4a83-b784-19784c0624f9",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve abrir e fechar o modal de Excluir Conta",
+              "fullTitle": "Configurações - Instrutor Deve abrir e fechar o modal de Excluir Conta",
+              "timedOut": null,
+              "duration": 6905,
+              "state": "passed",
+              "speed": "medium",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.contains('h3', 'Excluir Conta').parents('.group').within(() => {\n  cy.get('button').first().click();\n});\ncy.step('Abrindo modal de Excluir Conta');\ncy.wait(2000);\ncy.get('body').click(0, 0);\ncy.step('Fechando modal de Excluir Conta');",
+              "err": {},
+              "uuid": "fb4dd504-cbb1-486a-ab3e-55ff52d0256a",
+              "parentUUID": "a26ec4e0-f332-4a83-b784-19784c0624f9",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "ea5796cd-07d0-483a-9d9e-4dc60b3c5e88",
+            "720db61a-85e5-433a-a1dd-5cb0aa573dd5",
+            "99e3b0fd-61f8-463a-9c45-67d97d1fea8d",
+            "77102e3c-92cf-4a5c-a1f8-5b9e9dc77a2a",
+            "ba295f1f-8a5c-49b0-80b9-2f744d91322d",
+            "d6f14781-c585-4db4-a006-1572b5ba19e2",
+            "fb4dd504-cbb1-486a-ab3e-55ff52d0256a"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 54750,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

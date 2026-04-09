@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-04-09T14:11:21.317Z",
+    "end": "2026-04-09T14:11:24.469Z",
+    "duration": 3152,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "3f830d3d-c436-443e-abb1-93f889014f10",
+      "title": "",
+      "fullFile": "cypress\\e2e\\aluno\\teste.cy.js",
+      "file": "cypress\\e2e\\aluno\\teste.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "c7c75373-58e5-46a7-aeda-308fd63f8134",
+          "title": "Configurações - Aluno",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Deve acessar o link de login",
+              "fullTitle": "Configurações - Aluno Deve acessar o link de login",
+              "timedOut": null,
+              "duration": 3085,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('https://devds.plataformacnhdobrasil.com.br/login');\ncy.get('[name=\"email\"]').should('be.visible').type('aluno_0604@mailna.co');\ncy.get('[name=\"senha\"]').should('be.visible').type('1q2w3e$R');",
+              "err": {},
+              "uuid": "2458ba1c-9419-480b-b975-18e8b79143b4",
+              "parentUUID": "c7c75373-58e5-46a7-aeda-308fd63f8134",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "2458ba1c-9419-480b-b975-18e8b79143b4"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 3085,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

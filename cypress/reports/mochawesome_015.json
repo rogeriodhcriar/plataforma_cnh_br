@@ -1,0 +1,124 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 2,
+    "passes": 2,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-04-09T14:10:43.158Z",
+    "end": "2026-04-09T14:11:01.748Z",
+    "duration": 18590,
+    "testsRegistered": 2,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "32d2323a-ed07-420a-93a5-7135128cac09",
+      "title": "",
+      "fullFile": "cypress\\e2e\\aluno\\meus-creditos.cy.js",
+      "file": "cypress\\e2e\\aluno\\meus-creditos.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "669ed010-4beb-4bc2-b7f5-4c8d53544368",
+          "title": "Meus Créditos - Aluno",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Deve acessar a página de créditos",
+              "fullTitle": "Meus Créditos - Aluno Deve acessar a página de créditos",
+              "timedOut": null,
+              "duration": 14147,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.url().should('include', '/meus-creditos');\ncy.step('Verificando URL da página de meus créditos');",
+              "err": {},
+              "uuid": "3699fa3d-58ab-4fb7-b1a3-f5000f071573",
+              "parentUUID": "669ed010-4beb-4bc2-b7f5-4c8d53544368",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve exibir informações de créditos",
+              "fullTitle": "Meus Créditos - Aluno Deve exibir informações de créditos",
+              "timedOut": null,
+              "duration": 4286,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.contains('h1', 'Meus Créditos').should('be.visible');\ncy.step('Verificando exibição das informações de créditos');",
+              "err": {},
+              "uuid": "74f46915-ab16-4500-b1c7-ef26783ab1de",
+              "parentUUID": "669ed010-4beb-4bc2-b7f5-4c8d53544368",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "3699fa3d-58ab-4fb7-b1a3-f5000f071573",
+            "74f46915-ab16-4500-b1c7-ef26783ab1de"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 18433,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

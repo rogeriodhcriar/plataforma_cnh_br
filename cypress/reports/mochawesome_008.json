@@ -1,0 +1,124 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 2,
+    "passes": 2,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-04-09T13:54:59.270Z",
+    "end": "2026-04-09T13:55:30.764Z",
+    "duration": 31494,
+    "testsRegistered": 2,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "7cf15301-cee7-4a78-8440-c2d6d123945e",
+      "title": "",
+      "fullFile": "cypress\\e2e\\cfc\\painel-da-autoescola.cy.js",
+      "file": "cypress\\e2e\\cfc\\painel-da-autoescola.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "75f67491-fcd4-4819-ac18-d4fd2b89e5ef",
+          "title": "Painel da Autoescola - CFC",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Deve acessar a página do Painel da Autoescola",
+              "fullTitle": "Painel da Autoescola - CFC Deve acessar a página do Painel da Autoescola",
+              "timedOut": null,
+              "duration": 21195,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.url().should('include', '/cfc/dashboard');\ncy.step('Verificando URL da página do painel da autoescola');",
+              "err": {},
+              "uuid": "c7ef6222-3772-4b00-8862-f414a088402f",
+              "parentUUID": "75f67491-fcd4-4819-ac18-d4fd2b89e5ef",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve exibir informações do Painel da Autoescola",
+              "fullTitle": "Painel da Autoescola - CFC Deve exibir informações do Painel da Autoescola",
+              "timedOut": null,
+              "duration": 4942,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.contains('h1', 'Painel da Autoescola').should('be.visible');\ncy.step('Verificando exibição do título Painel da Autoescola');",
+              "err": {},
+              "uuid": "862c19a3-56e4-4c24-bae6-ac42ae7d5a0b",
+              "parentUUID": "75f67491-fcd4-4819-ac18-d4fd2b89e5ef",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "c7ef6222-3772-4b00-8862-f414a088402f",
+            "862c19a3-56e4-4c24-bae6-ac42ae7d5a0b"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 26137,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

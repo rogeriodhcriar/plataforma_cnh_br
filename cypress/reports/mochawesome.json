@@ -1,0 +1,124 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 2,
+    "passes": 2,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-04-09T13:50:18.919Z",
+    "end": "2026-04-09T13:50:37.468Z",
+    "duration": 18549,
+    "testsRegistered": 2,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "ea0c6121-52e6-4278-aec0-86e8779c5f69",
+      "title": "",
+      "fullFile": "cypress\\e2e\\como-funciona.cy.js",
+      "file": "cypress\\e2e\\como-funciona.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "bc8708f7-a538-45e7-bcdc-3fcd8a655ba1",
+          "title": "Navegação",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Deve exibir home da Plataforma CNH do Brasil",
+              "fullTitle": "Navegação Deve exibir home da Plataforma CNH do Brasil",
+              "timedOut": null,
+              "duration": 6105,
+              "state": "passed",
+              "speed": "medium",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.contains('h1', 'Jornada').should('be.visible');\ncy.step('Verificando exibição do título Jornada na home da Plataforma CNH do Brasil');",
+              "err": {},
+              "uuid": "9f312a38-447a-4fe7-a12b-161c075b0fbf",
+              "parentUUID": "bc8708f7-a538-45e7-bcdc-3fcd8a655ba1",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve acessar a página de \"Como Funciona\"",
+              "fullTitle": "Navegação Deve acessar a página de \"Como Funciona\"",
+              "timedOut": null,
+              "duration": 5438,
+              "state": "passed",
+              "speed": "medium",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.contains('a', 'Como funciona').should('be.visible').click();\ncy.url().should('include', '/como-funciona');\ncy.contains('h1', 'Como funciona a Plataforma CNH do Brasil').should('be.visible');\ncy.step('Verificando navegação e exibição da página \"Como Funciona\"');",
+              "err": {},
+              "uuid": "a2308e7b-a4fa-41e4-b559-2a1edcc83f0f",
+              "parentUUID": "bc8708f7-a538-45e7-bcdc-3fcd8a655ba1",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "9f312a38-447a-4fe7-a12b-161c075b0fbf",
+            "a2308e7b-a4fa-41e4-b559-2a1edcc83f0f"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 11543,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

@@ -23,17 +23,30 @@ Cypress.Commands.add('verifyLoginSuccess', () => {
 });
 
 beforeEach(() => {
-  // cy.step('Iniciando teste'); // Temporariamente desabilitado devido a erro na aplicação
+  cy.step('Iniciando teste'); // Temporariamente desabilitado devido a erro na aplicação
 });
 
-// afterEach(function () {
-//   if (this.currentTest.state === 'failed') {
-//     cy.screenshot(`erro-${this.currentTest.title}`);
-//     cy.step(`❌ Falhou: ${this.currentTest.title}`);
-//   } else {
-//     cy.step(`✅ Passou: ${this.currentTest.title}`);
-//   }
-// });
+afterEach(function () {
+  const testName = this.currentTest.title;
+  const status = this.currentTest.state;
+
+  if (status === 'failed') {
+    const screenshotName = `erro-${testName}`;
+
+    cy.screenshot(screenshotName);
+
+    const screenshotPath = `cypress/screenshots/${Cypress.spec.name}/${screenshotName}.png`;
+
+    cy.task('logMessage', `❌ Falhou: ${testName}`);
+    cy.task('logMessage', `📸 Screenshot: ${screenshotPath}`);
+
+    // 👇 ISSO AQUI É O SEGREDO
+    cy.log(`![Screenshot](${screenshotPath})`);
+
+  } else {
+    cy.task('logMessage', `✅ Passou: ${testName}`);
+  }
+});
 
 Cypress.Commands.add('step', (description) => {
   const specPath = Cypress.spec.relative;
