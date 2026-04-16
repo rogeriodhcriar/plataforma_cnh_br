@@ -1,13 +1,25 @@
 {
+  "name": "projeto-teste-automatizado",
+  "version": "1.0.0",
+  "private": true,
   "scripts": {
-    "test": "cypress run",
-    "test:dev": "cypress run",
-    "test:prod": "cypress run --env AMBIENTE=prod",
-
-    "report:clean": "rmdir /s /q cypress\\reports || exit 0",
-    "report:merge": "node merge-reports.js",
-    "report:open": "start cypress\\reports\\report.html",
-
-    "test:report": "npm run test:dev && npm run report:merge && npm run report:open"
+    "clean:all": "rimraf cypress/reports cypress/logs && node -e \"require('fs').mkdirSync('cypress/reports',{recursive:true}); require('fs').mkdirSync('cypress/logs',{recursive:true})\"",
+    "test:dev": "cypress run --env ambiente=dev",
+    "test:prod": "cypress run --env ambiente=prod",
+    "test:report:dev": "npm run clean:all && npm run test:dev && node merge-reports.js",
+    "test:report:prod": "npm run clean:all && npm run test:prod && node merge-reports.js",
+    "dashboard": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "cypress": "^15.13.1",
+    "dotenv": "^17.4.2",
+    "mailslurp-client": "^17.2.0",
+    "mochawesome": "^7.1.4",
+    "mochawesome-merge": "^5.1.1",
+    "mochawesome-report-generator": "^6.3.2",
+    "rimraf": "^6.1.3"
   }
 }

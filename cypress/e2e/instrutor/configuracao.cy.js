@@ -2,11 +2,11 @@ describe('Configurações - Instrutor', () => {
 
   beforeEach(() => {
 
-    cy.session(['instrutor', Cypress.env('AMBIENTE')], () => {
+    cy.session(['instrutor', Cypress.env('ambiente')], () => {
       cy.visit('/login');
       cy.wait(2000);
       cy.step('Visitando página de login');
-      cy.loginWithFixture('instrutor', Cypress.env('AMBIENTE'));
+      cy.loginWithFixture('instrutor', Cypress.env('ambiente'));
       cy.url({ timeout: 10000 }).should('not.include', '/login');
       cy.step('Fazendo login como instrutor');
     });

@@ -2,11 +2,11 @@ describe('Minhas Atividades - Aluno', () => {
 
   beforeEach(() => {
 
-    cy.session(['aluno', Cypress.env('AMBIENTE')], () => {
+    cy.session(['aluno', Cypress.env('ambiente')], () => {
       cy.visit('/login');
       cy.wait(2000);
       cy.step('Visitando página de login');
-      cy.loginWithFixture('aluno', Cypress.env('AMBIENTE'));
+      cy.loginWithFixture('aluno', Cypress.env('ambiente'));
       cy.url({ timeout: 10000 }).should('not.include', '/login');
       cy.step('Fazendo login como aluno');
     });

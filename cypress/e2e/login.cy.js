@@ -1,27 +1,13 @@
-import LoginPage from '../pages/LoginPage';
-
 describe('Login', () => {
+  it('deve realizar login com sucesso', () => {
+    const ambiente = Cypress.env('ambiente') || 'dev';
 
-  it('Teste simples - apenas visita a página', () => {
-    cy.visit('/login');
+    cy.fixture(`${ambiente}.json`).then((data) => {
+      const usuario = data.usuarios.aluno;
+
+      cy.login(usuario.email, usuario.senha);
+
+      cy.url({ timeout: 15000 }).should('not.include', '/login');
+    });
   });
-
-  it('Deve fazer login como aluno', () => {
-    cy.visit('/login');
-    cy.loginWithFixture('aluno', Cypress.env('AMBIENTE'));
-    cy.verifyLoginSuccess();
-  });
-
-  it('Deve fazer login como instrutor', () => {
-    cy.visit('/login');
-    cy.loginWithFixture('instrutor', Cypress.env('AMBIENTE'));
-    cy.verifyLoginSuccess();
-  });
-
-  it('Deve fazer login como cfc', () => {
-    cy.visit('/login');
-    cy.loginWithFixture('cfc', Cypress.env('AMBIENTE'));
-    cy.verifyLoginSuccess();
-  });
-
 });

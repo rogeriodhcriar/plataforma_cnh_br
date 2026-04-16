@@ -1,7 +1,6 @@
 class LoginPage {
   visit() {
     cy.visit('/login');
-    cy.step('Visitando página de login');
   }
 
   fillEmail(email) {
@@ -9,22 +8,26 @@ class LoginPage {
       .should('be.visible')
       .clear()
       .type(email);
-    cy.step('Preenchendo campo de email');
   }
 
   fillPassword(senha) {
-    cy.get('[name="senha"]', { timeout: 10000 }).should('be.visible').clear().type(senha + '{enter}');
-    cy.step('Preenchendo campo de senha');
+    cy.get('[name="senha"]', { timeout: 10000 })
+      .should('be.visible')
+      .clear()
+      .type(senha);
   }
 
   submit() {
-    cy.get('button').first().click();
-    cy.step('Clicando no botão de submit');
+    cy.get('button[type="submit"]', { timeout: 10000 })
+      .should('be.visible')
+      .click();
   }
 
   login(email, senha) {
+    this.visit();
     this.fillEmail(email);
     this.fillPassword(senha);
+    this.submit();
   }
 }
 

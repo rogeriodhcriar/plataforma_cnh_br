@@ -2,11 +2,11 @@ describe('Painel da Autoescola - CFC', () => {
 
   beforeEach(() => {
 
-    cy.session(['cfc', Cypress.env('AMBIENTE')], () => {
+    cy.session(['cfc', Cypress.env('ambiente')], () => {
       cy.visit('/login');
       cy.wait(2000);
       cy.step('Visitando página de login');
-      cy.loginWithFixture('cfc', Cypress.env('AMBIENTE'));
+      cy.loginWithFixture('cfc', Cypress.env('ambiente'));
       cy.url({ timeout: 10000 }).should('not.include', '/login');
       cy.step('Fazendo login como cfc');
     });

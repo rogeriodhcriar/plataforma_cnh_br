@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Cypress</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f4f4f4;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 10px 16px;
+      border: none;
+      cursor: pointer;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .dev {
+      background: #2563eb;
+      color: white;
+    }
+
+    .prod {
+      background: #dc2626;
+      color: white;
+    }
+
+    #status {
+      margin-bottom: 12px;
+      font-weight: bold;
+    }
+
+    #output {
+      background: #111827;
+      color: #f9fafb;
+      padding: 16px;
+      border-radius: 8px;
+      min-height: 300px;
+      white-space: pre-wrap;
+      overflow-y: auto;
+    }
+
+    .line {
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Dashboard de Execução de Testes</h1>
+
+  <div id="status">Status: verificando...</div>
+
+  <div class="buttons">
+    <button id="btnDev" class="dev">Executar DEV</button>
+    <button id="btnProd" class="prod">Executar PROD</button>
+  </div>
+
+  <div id="output"></div>
+
+  <script>
+    const btnDev = document.getElementById('btnDev');
+    const btnProd = document.getElementById('btnProd');
+    const output = document.getElementById('output');
+    const statusEl = document.getElementById('status');
+
+    function appendLog(text) {
+      const line = document.createElement('div');
+      line.className = 'line';
+      line.textContent = text;
+      output.appendChild(line);
+      output.scrollTop = output.scrollHeight;
+    }
+
+    function setRunningState(running) {
+      btnDev.disabled = running;
+      btnProd.disabled = running;
+      statusEl.textContent = `Status: ${running ? 'rodando' : 'parado'}`;
+    }
+
+    async function checkStatus() {
+      try {
+        const response = await fetch('/status');
+        const data = await response.json();
+        setRunningState(data.running);
+      } catch (error) {
+        statusEl.textContent = 'Status: erro ao consultar';
+      }
+    }
+
+    async function runTest(env) {
+      output.textContent = '';
+      setRunningState(true);
+      appendLog(`Iniciando execução no ambiente: ${env}`);
+
+      try {
+        const response = await fetch('/run-test', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ env })
+        });
+
+        if (!response.ok) {
+          const data = await response.json();
+          appendLog(data.error || 'Erro ao iniciar execução.');
+          setRunningState(false);
+          return;
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+
+          const chunk = decoder.decode(value, { stream: true });
+          appendLog(chunk);
+        }
+      } catch (error) {
+        appendLog(`Erro: ${error.message}`);
+      } finally {
+        setRunningState(false);
+      }
+    }
+
+    btnDev.addEventListener('click', () => runTest('dev'));
+    btnProd.addEventListener('click', () => runTest('prod'));
+
+    checkStatus();
+  </script>
+</body>
+</html>

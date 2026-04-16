@@ -1,0 +1,34 @@
+{
+  "aluno": [
+    {
+      "tipo": "aluno",
+      "nome": "aluno_1776348859030",
+      "email": "aluno_1776348859030@mail.com",
+      "senha": "1q2w3e$R"
+    }
+  ],
+  "instrutor": [
+    {
+      "tipo": "instrutor",
+      "nome": "instrutor_1776348865629",
+      "email": "instrutor_1776348865629@mail.com",
+      "senha": "1q2w3e$R"
+    }
+  ],
+  "cfc": [
+    {
+      "cnpj": "64586802000108",
+      "razaoSocial": "Centro de Formação 1776348871964",
+      "nomeFantasia": "CFC Teste 1776348871964",
+      "nomeResponsavel": "Responsável 1776348871964",
+      "cep": "60712-111",
+      "endereco": "Rua São Jorge",
+      "numero": "848",
+      "bairro": "Jardim Cearense",
+      "municipio": "Fortaleza",
+      "uf": "CE",
+      "email": "cfc_1776348871964@mail.com",
+      "senha": "1q2w3e$R"
+    }
+  ]
+}

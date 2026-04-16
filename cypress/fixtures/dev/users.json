@@ -1,0 +1,76 @@
+{
+  "aluno": [
+    {
+      "tipo": "aluno",
+      "nome": "aluno_teste_1776282883659",
+      "email": "aluno_1776282883659@mail.com",
+      "senha": "1q2w3e$R"
+    },
+    {
+      "tipo": "aluno",
+      "nome": "aluno_teste_1776283060578",
+      "email": "aluno_1776283060578@mail.com",
+      "senha": "1q2w3e$R"
+    },
+    {
+      "tipo": "aluno",
+      "nome": "aluno_teste_1776286746011",
+      "email": "aluno_1776286746011@mail.com",
+      "senha": "1q2w3e$R"
+    },
+    {
+      "tipo": "aluno",
+      "nome": "aluno_1776347077415",
+      "email": "aluno_1776347077415@mail.com",
+      "senha": "1q2w3e$R"
+    },
+    {
+      "tipo": "aluno",
+      "nome": "aluno_1776347543004",
+      "email": "aluno_1776347543004@mail.com",
+      "senha": "1q2w3e$R"
+    },
+    {
+      "tipo": "aluno",
+      "nome": "aluno_1776347891838",
+      "email": "aluno_1776347891838@mail.com",
+      "senha": "1q2w3e$R"
+    }
+  ],
+  "instrutor": [
+    {
+      "tipo": "instrutor",
+      "nome": "instrutor_1776347083458",
+      "email": "instrutor_1776347083458@mail.com",
+      "senha": "1q2w3e$R"
+    },
+    {
+      "tipo": "instrutor",
+      "nome": "instrutor_1776347549684",
+      "email": "instrutor_1776347549684@mail.com",
+      "senha": "1q2w3e$R"
+    },
+    {
+      "tipo": "instrutor",
+      "nome": "instrutor_1776347898171",
+      "email": "instrutor_1776347898171@mail.com",
+      "senha": "1q2w3e$R"
+    }
+  ],
+  "cfc": [
+    {
+      "cnpj": "56420455000110",
+      "razaoSocial": "Centro de Formação 1776347903368",
+      "nomeFantasia": "CFC Teste 1776347903368",
+      "nomeResponsavel": "Responsável 1776347903368",
+      "cep": "60712-111",
+      "endereco": "Rua São Jorge",
+      "numero": "848",
+      "bairro": "Jardim Cearense",
+      "municipio": "Fortaleza",
+      "uf": "CE",
+      "email": "cfc_1776347903368@mail.com",
+      "senha": "1q2w3e$R"
+    }
+  ]
+}

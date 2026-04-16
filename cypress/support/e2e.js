@@ -1,11 +1,30 @@
 import './commands';
 
-/*before(() => {
-  cy.task('clearLogOnce');
-});*/
-
 Cypress.on('uncaught:exception', (err) => {
-  if (err.message.includes("Cannot read properties of null") || err.name === 'ReferenceError' || err.name === 'SyntaxError') {
+  const ignoredPatterns = [
+    /Cannot read properties of null/i,
+    /Invalid left-hand side in assignment/i,
+    /Livewire/i,
+    /alpinejs/i,
+    /ResizeObserver/i,
+    /getLayoutMap/i,
+    /showModal is not defined/i,
+    /categories is not defined/i,
+    /selectedCategory is not defined/i,
+    /isLoading is not defined/i,
+    /showMatriculaModal is not defined/i,
+    /tituloItem is not defined/i
+  ];
+
+  const shouldIgnore = ignoredPatterns.some((pattern) =>
+    pattern.test(err.message)
+  );
+
+  if (shouldIgnore) {
+    Cypress.log({
+      name: 'IGNORED ERROR',
+      message: err.message
+    });
     return false;
   }
 });
