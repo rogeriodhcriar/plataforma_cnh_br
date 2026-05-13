@@ -5,6 +5,7 @@ export function gerarUsuario(tipo = 'aluno') {
     tipo,
     nome: `${tipo}_${timestamp}`,
     email: `${tipo}_${timestamp}@mail.com`,
+    dataNascimento: '2000-01-01',
     senha: '1q2w3e$R'
   };
 }

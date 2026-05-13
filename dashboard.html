@@ -9,16 +9,26 @@
       font-family: Arial, sans-serif;
       margin: 20px;
       background: #f4f4f4;
+      color: #111827;
     }
 
     h1 {
       margin-bottom: 20px;
     }
 
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
     .buttons {
       display: flex;
       gap: 10px;
-      margin-bottom: 20px;
+      flex-wrap: wrap;
     }
 
     button {
@@ -27,6 +37,11 @@
       cursor: pointer;
       border-radius: 6px;
       font-weight: bold;
+      transition: opacity 0.2s ease, transform 0.1s ease;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-1px);
     }
 
     button:disabled {
@@ -44,9 +59,87 @@
       color: white;
     }
 
+    .secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
     #status {
       margin-bottom: 12px;
       font-weight: bold;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #e5e7eb;
+      display: inline-block;
+    }
+
+    .status-running {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .status-idle {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card,
+    .panel {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .card .label {
+      display: block;
+      font-size: 12px;
+      color: #6b7280;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .card strong {
+      font-size: 22px;
+    }
+
+    .panel {
+      margin-bottom: 16px;
+    }
+
+    .panel h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+
+    #failures {
+      background: #fff7f7;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      border-radius: 8px;
+      padding: 12px;
+      min-height: 48px;
+      white-space: pre-wrap;
+      line-height: 1.5;
+    }
+
+    .failures-empty {
+      color: #6b7280 !important;
+      background: #f9fafb !important;
+      border: 1px solid #e5e7eb !important;
     }
 
     #output {
@@ -55,23 +148,71 @@
       padding: 16px;
       border-radius: 8px;
       min-height: 300px;
+      max-height: 65vh;
       white-space: pre-wrap;
       overflow-y: auto;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 13px;
+      line-height: 1.45;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
     }
 
     .line {
       margin-bottom: 4px;
     }
+
+    .line.info {
+      color: #93c5fd;
+    }
+
+    .line.error {
+      color: #fca5a5;
+    }
+
+    .line.success {
+      color: #86efac;
+    }
   </style>
 </head>
 <body>
-  <h1>Dashboard de Execução de Testes</h1>
+  <h1>Testes Plataforma CNH do Brasil</h1>
 
-  <div id="status">Status: verificando...</div>
+  <div class="topbar">
+    <div id="status" class="status-idle">Status: verificando...</div>
 
-  <div class="buttons">
-    <button id="btnDev" class="dev">Executar DEV</button>
-    <button id="btnProd" class="prod">Executar PROD</button>
+    <div class="buttons">
+      <button id="btnDev" class="dev">Executar DEV</button>
+      <button id="btnProd" class="prod">Executar PROD</button>
+      <button id="btnClear" class="secondary">Limpar log</button>
+    </div>
+  </div>
+
+  <div class="summary">
+    <div class="card">
+      <span class="label">Ambiente</span>
+      <strong id="sumEnv">-</strong>
+    </div>
+    <div class="card">
+      <span class="label">Total</span>
+      <strong id="sumTotal">0</strong>
+    </div>
+    <div class="card">
+      <span class="label">Passou</span>
+      <strong id="sumPassed">0</strong>
+    </div>
+    <div class="card">
+      <span class="label">Falhou</span>
+      <strong id="sumFailed">0</strong>
+    </div>
+    <div class="card">
+      <span class="label">Status final</span>
+      <strong id="sumFinal">-</strong>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Falhas da execução</h2>
+    <div id="failures" class="failures-empty">Nenhuma falha registrada.</div>
   </div>
 
   <div id="output"></div>
@@ -79,37 +220,249 @@
   <script>
     const btnDev = document.getElementById('btnDev');
     const btnProd = document.getElementById('btnProd');
+    const btnClear = document.getElementById('btnClear');
     const output = document.getElementById('output');
     const statusEl = document.getElementById('status');
 
-    function appendLog(text) {
+    const sumEnv = document.getElementById('sumEnv');
+    const sumTotal = document.getElementById('sumTotal');
+    const sumPassed = document.getElementById('sumPassed');
+    const sumFailed = document.getElementById('sumFailed');
+    const sumFinal = document.getElementById('sumFinal');
+    const failuresEl = document.getElementById('failures');
+
+    let currentEnv = null;
+    let isRunning = false;
+    let statusInterval = null;
+    let currentSpecFile = null;
+    let currentSpecStats = null;
+    let countedSpecs = new Set();
+    let fallbackSpecId = 0;
+
+    let currentRun = {
+      env: null,
+      total: 0,
+      passed: 0,
+      failed: 0,
+      failures: []
+    };
+
+    function appendLog(text, type = '') {
       const line = document.createElement('div');
-      line.className = 'line';
-      line.textContent = text;
+      line.className = `line ${type}`.trim();
+
+      const now = new Date().toLocaleTimeString('pt-BR');
+      line.textContent = `[${now}] ${text}`;
+
       output.appendChild(line);
       output.scrollTop = output.scrollHeight;
     }
 
-    function setRunningState(running) {
+    function resetRunState(env = null) {
+      currentRun = {
+        env,
+        total: 0,
+        passed: 0,
+        failed: 0,
+        failures: []
+      };
+
+      currentSpecFile = null;
+      currentSpecStats = null;
+      countedSpecs = new Set();
+      fallbackSpecId = 0;
+
+      sumEnv.textContent = env ? env.toUpperCase() : '-';
+      sumTotal.textContent = '0';
+      sumPassed.textContent = '0';
+      sumFailed.textContent = '0';
+      sumFinal.textContent = '-';
+
+      failuresEl.textContent = 'Nenhuma falha registrada.';
+      failuresEl.classList.add('failures-empty');
+    }
+
+    function updateSummary() {
+      sumEnv.textContent = currentRun.env ? currentRun.env.toUpperCase() : '-';
+      sumTotal.textContent = String(currentRun.total);
+      sumPassed.textContent = String(currentRun.passed);
+      sumFailed.textContent = String(currentRun.failed);
+    }
+
+    function addFailure(text, file = currentSpecFile) {
+      if (!text) return;
+
+      const formattedFailure = file ? `Arquivo: ${file}\nErro: ${text}` : `Erro: ${text}`;
+
+      if (!currentRun.failures.includes(formattedFailure)) {
+        currentRun.failures.push(formattedFailure);
+      }
+
+      failuresEl.classList.remove('failures-empty');
+      failuresEl.textContent = currentRun.failures.join('\n\n');
+    }
+
+    function createEmptySpecStats() {
+      return {
+        tests: null,
+        passing: null,
+        failing: null
+      };
+    }
+
+    function normalizeSpecFile(file) {
+      if (!file) return null;
+      return file
+        .replace(/\\/g, '/')
+        .replace(/^.*?(cypress\/e2e\/)/i, '$1')
+        .trim();
+    }
+
+    function commitCurrentSpecResult() {
+      if (!currentSpecStats) return;
+
+      const hasResult =
+        currentSpecStats.tests !== null ||
+        currentSpecStats.passing !== null ||
+        currentSpecStats.failing !== null;
+
+      if (!hasResult) return;
+
+      const specKey = currentSpecFile || `spec-sem-nome-${fallbackSpecId++}`;
+      if (countedSpecs.has(specKey)) return;
+
+      countedSpecs.add(specKey);
+
+      currentRun.total += Number(currentSpecStats.tests || 0);
+      currentRun.passed += Number(currentSpecStats.passing || 0);
+      currentRun.failed += Number(currentSpecStats.failing || 0);
+
+      updateSummary();
+      currentSpecStats = null;
+    }
+
+    function appendChunk(chunk) {
+      console.log('CHUNK RECEBIDO:', JSON.stringify(chunk));
+
+      const ansiCleanChunk = chunk.replace(/\x1B\[[0-9;]*m/g, '');
+      const lines = ansiCleanChunk.split(/\r?\n/);
+
+      lines.forEach((line) => {
+        const trimmed = line.trim();
+        if (!trimmed) return;
+
+        console.log('LINHA TRATADA:', trimmed);
+
+        let type = 'info';
+
+        if (/CypressError|AssertionError|TypeError|failed|failing|error|timed out/i.test(trimmed)) {
+          type = 'error';
+        } else if (/passing|passed|success/i.test(trimmed)) {
+          type = 'success';
+        }
+
+        appendLog(trimmed, type);
+
+        // Exemplo Cypress: "Running:  login.cy.js (1 of 4)"
+        const runningMatch = trimmed.match(/Running:\s+(.+?)(?:\s+\(\d+\s+of\s+\d+\))?$/i);
+        if (runningMatch) {
+          commitCurrentSpecResult();
+          currentSpecFile = normalizeSpecFile(runningMatch[1]);
+          currentSpecStats = createEmptySpecStats();
+          return;
+        }
+
+        // Exemplo Cypress: "Spec Ran: cypress\e2e\login.cy.js"
+        const specRanMatch = trimmed.match(/Spec Ran:\s+(.+)$/i);
+        if (specRanMatch) {
+          currentSpecFile = normalizeSpecFile(specRanMatch[1]);
+          commitCurrentSpecResult();
+          return;
+        }
+
+        if (/Run Finished/i.test(trimmed) || /Processo finalizado/i.test(trimmed)) {
+          commitCurrentSpecResult();
+          return;
+        }
+
+        // Bloco de resultado do Cypress por arquivo/spec.
+        const testsMatch = trimmed.match(/Tests:\s+(\d+)/i);
+        const passingBlockMatch = trimmed.match(/Passing:\s+(\d+)/i);
+        const failingBlockMatch = trimmed.match(/Failing:\s+(\d+)/i);
+
+        if (testsMatch || passingBlockMatch || failingBlockMatch) {
+          if (!currentSpecStats) {
+            currentSpecStats = createEmptySpecStats();
+          }
+
+          if (testsMatch) {
+            currentSpecStats.tests = Number(testsMatch[1]);
+          }
+
+          if (passingBlockMatch) {
+            currentSpecStats.passing = Number(passingBlockMatch[1]);
+          }
+
+          if (failingBlockMatch) {
+            currentSpecStats.failing = Number(failingBlockMatch[1]);
+          }
+
+          return;
+        }
+
+        // Erros reais exibidos no painel de falhas com o arquivo atual.
+        if (/CypressError|AssertionError|TypeError|ESOCKETTIMEDOUT|Timed out retrying/i.test(trimmed)) {
+          addFailure(trimmed, currentSpecFile);
+        }
+      });
+    }
+
+    function setRunningState(running, env = null) {
+      isRunning = running;
+      currentEnv = env;
+
       btnDev.disabled = running;
       btnProd.disabled = running;
-      statusEl.textContent = `Status: ${running ? 'rodando' : 'parado'}`;
+
+      statusEl.classList.remove('status-running', 'status-idle', 'status-error');
+
+      if (running) {
+        statusEl.classList.add('status-running');
+        statusEl.textContent = `Status: rodando em ${env ? env.toUpperCase() : '-'}`;
+      } else {
+        statusEl.classList.add('status-idle');
+        statusEl.textContent = 'Status: aguardando execução';
+      }
+    }
+
+    function setErrorState(message = 'Status: erro ao consultar') {
+      statusEl.classList.remove('status-running', 'status-idle', 'status-error');
+      statusEl.classList.add('status-error');
+      statusEl.textContent = message;
     }
 
     async function checkStatus() {
       try {
         const response = await fetch('/status');
         const data = await response.json();
-        setRunningState(data.running);
+
+        if (data.running) {
+          setRunningState(true, data.env || currentEnv);
+        } else {
+          setRunningState(false, null);
+        }
       } catch (error) {
-        statusEl.textContent = 'Status: erro ao consultar';
+        setErrorState('Status: erro ao consultar');
       }
     }
 
     async function runTest(env) {
+      if (isRunning) return;
+
       output.textContent = '';
-      setRunningState(true);
-      appendLog(`Iniciando execução no ambiente: ${env}`);
+      resetRunState(env);
+      setRunningState(true, env);
+      appendLog(`Iniciando execução no ambiente: ${env.toUpperCase()}`, 'info');
 
       try {
         const response = await fetch('/run-test', {
@@ -122,8 +475,10 @@
 
         if (!response.ok) {
           const data = await response.json();
-          appendLog(data.error || 'Erro ao iniciar execução.');
-          setRunningState(false);
+          appendLog(data.error || 'Erro ao iniciar execução.', 'error');
+          sumFinal.textContent = 'Erro';
+          setErrorState('Status: erro');
+          setRunningState(false, null);
           return;
         }
 
@@ -135,19 +490,53 @@
           if (done) break;
 
           const chunk = decoder.decode(value, { stream: true });
-          appendLog(chunk);
+          appendChunk(chunk);
+        }
+
+        commitCurrentSpecResult();
+        updateSummary();
+
+        if (currentRun.failed > 0) {
+          sumFinal.textContent = `Falhou (${currentRun.failed})`;
+          appendLog(
+            `Execução ${env.toUpperCase()} finalizada com ${currentRun.failed} falha(s).`,
+            'error'
+          );
+        } else if (currentRun.total > 0) {
+          sumFinal.textContent = 'Sucesso';
+          appendLog(`Execução ${env.toUpperCase()} finalizada com sucesso.`, 'success');
+        } else {
+          sumFinal.textContent = 'Sem dados';
+          appendLog(
+            `Execução ${env.toUpperCase()} finalizada, mas o parser não encontrou resultados de testes.`,
+            'info'
+          );
         }
       } catch (error) {
-        appendLog(`Erro: ${error.message}`);
+        appendLog(`Erro: ${error.message}`, 'error');
+        sumFinal.textContent = 'Erro';
+        setErrorState('Status: erro na execução');
       } finally {
-        setRunningState(false);
+        setRunningState(false, null);
       }
+    }
+
+    function startStatusPolling() {
+      if (statusInterval) clearInterval(statusInterval);
+
+      statusInterval = setInterval(() => {
+        checkStatus();
+      }, 3000);
     }
 
     btnDev.addEventListener('click', () => runTest('dev'));
     btnProd.addEventListener('click', () => runTest('prod'));
+    btnClear.addEventListener('click', () => {
+      output.textContent = '';
+    });
 
     checkStatus();
+    startStatusPolling();
   </script>
 </body>
 </html>

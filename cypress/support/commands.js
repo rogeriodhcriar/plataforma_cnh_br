@@ -11,7 +11,6 @@ Cypress.Commands.add('login', (email, senha) => {
   cy.visit(loginUrl);
 
   cy.location('pathname', { timeout: 15000 }).should('eq', '/login');
-  cy.get('body', { timeout: 10000 }).should('be.visible');
 
   cy.get('#email', { timeout: 10000 })
     .should('be.visible')
@@ -21,10 +20,11 @@ Cypress.Commands.add('login', (email, senha) => {
   cy.get('#senha', { timeout: 10000 })
     .should('be.visible')
     .clear()
-    .type(senha);
+    .type(senha, { log: false });
 
   cy.get('button[type="submit"]', { timeout: 10000 })
     .should('be.visible')
+    .and('not.be.disabled')
     .click();
 
   cy.url({ timeout: 15000 }).should('not.include', '/login');
@@ -51,8 +51,6 @@ Cypress.Commands.add('loginWithFixture', (tipo, ambiente = 'dev') => {
       throw new Error(`Usuário "${tipo}" não encontrado no fixture ${ambiente}.json`);
     }
 
-    cy.log(`Login com fixture: ${ambiente}.json | tipo: ${tipo} | email: ${user.email}`);
-
     cy.login(user.email, user.senha);
   });
 });
@@ -62,5 +60,10 @@ Cypress.Commands.add('loginAs', (tipo) => {
 
   cy.session([tipo, ambiente], () => {
     cy.loginWithFixture(tipo, ambiente);
+  }, {
+    validate() {
+      cy.visit('/');
+      cy.url({ timeout: 15000 }).should('not.include', '/login');
+    }
   });
 });

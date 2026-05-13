@@ -15,7 +15,7 @@ describe('Cadastro por e-mail', () => {
 
     CadastroPage.visit('aluno');
     CadastroPage.selecionarTipoCadastro('Aluno');
-    CadastroPage.preencherAluno(usuario);
+    CadastroPage.preencherUsuario(usuario);
     CadastroPage.submit('Aluno');
     CadastroPage.validarCadastroSucesso();
 
@@ -29,9 +29,8 @@ describe('Cadastro por e-mail', () => {
   it('deve cadastrar um instrutor com sucesso', () => {
     const usuario = gerarUsuario('instrutor');
 
-    CadastroPage.visit('aluno');
-    CadastroPage.selecionarTipoCadastro('Instrutor');
-    CadastroPage.preencherInstrutor(usuario);
+    CadastroPage.visit('instrutor');
+    CadastroPage.preencherUsuario(usuario);
     CadastroPage.submit('Instrutor');
     CadastroPage.validarCadastroSucesso();
 
@@ -42,11 +41,9 @@ describe('Cadastro por e-mail', () => {
     });
   });
 
-  it('deve cadastrar um CFC com sucesso', () => {
+  it('deve cadastrar um cfc com sucesso', () => {
     const cfc = gerarCFC();
-
     CadastroPage.visit('cfc');
-    CadastroPage.selecionarTipoCadastro('CFC');
     CadastroPage.preencherCFC(cfc);
     CadastroPage.submit('CFC');
     CadastroPage.validarCadastroSucesso();

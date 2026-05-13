@@ -7,7 +7,7 @@ describe('Login', () => {
 
       cy.login(usuario.email, usuario.senha);
 
-      cy.url({ timeout: 15000 }).should('not.include', '/login');
+      cy.location('pathname', { timeout: 15000 }).should('not.eq', '/login');
     });
   });
 });

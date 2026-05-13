@@ -7,6 +7,7 @@ const PORT = 3000;
 
 let runningProcess = null;
 let isRunning = false;
+let runningEnv = null;
 
 app.use(express.static(__dirname));
 app.use(express.json());
@@ -17,7 +18,8 @@ app.get('/', (req, res) => {
 
 app.get('/status', (req, res) => {
   res.json({
-    running: isRunning
+    running: isRunning,
+    env: runningEnv
   });
 });
 
@@ -35,6 +37,7 @@ app.post('/run-test', (req, res) => {
   const command = env === 'dev' ? 'npm run test:report:dev' : 'npm run test:report:prod';
 
   isRunning = true;
+  runningEnv = env;
   runningProcess = spawn(command, { shell: true });
 
   res.setHeader('Content-Type', 'text/plain; charset=utf-8');
@@ -49,12 +52,14 @@ app.post('/run-test', (req, res) => {
 
   runningProcess.on('close', (code) => {
     isRunning = false;
+    runningEnv = null;
     runningProcess = null;
     res.end(`\nProcesso finalizado com código ${code}`);
   });
 
   runningProcess.on('error', (error) => {
     isRunning = false;
+    runningEnv = null;
     runningProcess = null;
     res.end(`\nErro ao iniciar o processo: ${error.message}`);
   });

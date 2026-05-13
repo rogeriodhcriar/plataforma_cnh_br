@@ -1,80 +1,33 @@
+import { validarAbrirEFecharModal } from '../../support/helpers/modalHelper';
+
 describe('Configurações - CFC', () => {
-
   beforeEach(() => {
-
-    cy.session(['cfc', Cypress.env('ambiente')], () => {
-      cy.visit('/login');
-      cy.wait(2000);
-      cy.step('Visitando página de login');
-      cy.loginWithFixture('cfc', Cypress.env('ambiente'));
-      cy.url({ timeout: 10000 }).should('not.include', '/login');
-      cy.step('Fazendo login como cfc');
-    });
-
+    cy.loginAs('cfc');
     cy.visit('/configuracoes');
-    cy.step('Visitando página de configurações');
+    cy.contains('h1', 'Configurações', { timeout: 10000 }).should('be.visible');
   });
 
-  it('Deve acessar a página de configurações', () => {
+  it('deve acessar a página de configurações', () => {
     cy.url().should('include', '/configuracoes');
-    cy.step('Verificando URL da página de configurações');
   });
 
-
-  it('Deve exibir informações de configurações', () => {
+  it('deve exibir informações de configurações', () => {
     cy.contains('h1', 'Configurações').should('be.visible');
-    cy.step('Verificando exibição do título Configurações');
   });
 
-
-  it('Deve abrir e fechar modal de Dados da Autoescola', () => {
-    cy.contains('h3', 'Dados da Autoescola')
-    .parents('.group')
-    .within(() => {
-      cy.get('button').first().click();
-    });
-    cy.step('Abrindo modal de Dados da Autoescola');
-    cy.wait(2000);
-    cy.get('body').click(0, 0);
-    cy.step('Fechando modal de Dados da Autoescola');
+  it('deve abrir e fechar modal de Dados da Autoescola', () => {
+    validarAbrirEFecharModal('Dados da Autoescola', 'modal-cfc-update');
   });
 
-
-  it('Deve abrir e fechar o modal de Local de Atuação', () => {
-    cy.contains('h3', 'Local de Atuação')
-    .parents('.group')
-    .within(() => {
-      cy.get('button').first().click();
-    });
-    cy.step('Abrindo modal de Local de Atuação');
-    cy.wait(2000);
-    cy.get('body').click(0, 0);
-    cy.step('Fechando modal de Local de Atuação');
+  it('deve abrir e fechar o modal de Local de Atuação', () => {
+    validarAbrirEFecharModal('Local de Atuação', 'modal-locais-atuacao');
   });
 
-
-  it('Deve abrir e fechar o modal de Segurança', () => {
-    cy.contains('h3', 'Segurança')
-    .parents('.group')
-    .within(() => {
-      cy.get('button').first().click();
-    });
-    cy.step('Abrindo modal de Segurança');
-    cy.wait(2000);
-    cy.get('body').click(0, 0);
-    cy.step('Fechando modal de Segurança');
+  it('deve abrir e fechar o modal de Segurança', () => {
+    validarAbrirEFecharModal('Segurança', 'modal-password-update');
   });
 
-
-  it('Deve abrir e fechar o modal de Excluir Conta', () => {
-    cy.contains('h3', 'Excluir Conta')
-      .parents('.group')
-      .within(() => {
-        cy.get('button').first().click();
-      });
-    cy.step('Abrindo modal de Excluir Conta');
-    cy.wait(2000);
-    cy.get('body').click(0, 0);
-    cy.step('Fechando modal de Excluir Conta');
+  it('deve abrir e fechar o modal de Excluir Conta', () => {
+    validarAbrirEFecharModal('Excluir Conta', 'confirm-user-deletion');
   });
 });
