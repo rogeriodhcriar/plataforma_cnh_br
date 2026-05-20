@@ -125,7 +125,8 @@
       font-size: 16px;
     }
 
-    #failures {
+    #failures,
+    #prices {
       background: #fff7f7;
       border: 1px solid #fecaca;
       color: #991b1b;
@@ -134,6 +135,12 @@
       min-height: 48px;
       white-space: pre-wrap;
       line-height: 1.5;
+    }
+
+    #prices {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
     }
 
     .failures-empty {
@@ -215,6 +222,11 @@
     <div id="failures" class="failures-empty">Nenhuma falha registrada.</div>
   </div>
 
+  <div class="panel">
+    <h2>Preços capturados</h2>
+    <div id="prices" class="failures-empty">Nenhum preço capturado.</div>
+  </div>
+
   <div id="output"></div>
 
   <script>
@@ -230,6 +242,7 @@
     const sumFailed = document.getElementById('sumFailed');
     const sumFinal = document.getElementById('sumFinal');
     const failuresEl = document.getElementById('failures');
+    const pricesEl = document.getElementById('prices');
 
     let currentEnv = null;
     let isRunning = false;
@@ -244,7 +257,8 @@
       total: 0,
       passed: 0,
       failed: 0,
-      failures: []
+      failures: [],
+      prices: []
     };
 
     function appendLog(text, type = '') {
@@ -264,7 +278,8 @@
         total: 0,
         passed: 0,
         failed: 0,
-        failures: []
+        failures: [],
+        prices: []
       };
 
       currentSpecFile = null;
@@ -280,6 +295,9 @@
 
       failuresEl.textContent = 'Nenhuma falha registrada.';
       failuresEl.classList.add('failures-empty');
+
+      pricesEl.textContent = 'Nenhum preço capturado.';
+      pricesEl.classList.add('failures-empty');
     }
 
     function updateSummary() {
@@ -292,7 +310,9 @@
     function addFailure(text, file = currentSpecFile) {
       if (!text) return;
 
-      const formattedFailure = file ? `Arquivo: ${file}\nErro: ${text}` : `Erro: ${text}`;
+      const formattedFailure = file
+        ? `Arquivo: ${file}\nErro: ${text}`
+        : `Erro: ${text}`;
 
       if (!currentRun.failures.includes(formattedFailure)) {
         currentRun.failures.push(formattedFailure);
@@ -300,6 +320,17 @@
 
       failuresEl.classList.remove('failures-empty');
       failuresEl.textContent = currentRun.failures.join('\n\n');
+    }
+
+    function addPrice(text) {
+      if (!text) return;
+
+      if (!currentRun.prices.includes(text)) {
+        currentRun.prices.push(text);
+      }
+
+      pricesEl.classList.remove('failures-empty');
+      pricesEl.textContent = currentRun.prices.join('\n\n');
     }
 
     function createEmptySpecStats() {
@@ -312,6 +343,7 @@
 
     function normalizeSpecFile(file) {
       if (!file) return null;
+
       return file
         .replace(/\\/g, '/')
         .replace(/^.*?(cypress\/e2e\/)/i, '$1')
@@ -329,6 +361,7 @@
       if (!hasResult) return;
 
       const specKey = currentSpecFile || `spec-sem-nome-${fallbackSpecId++}`;
+
       if (countedSpecs.has(specKey)) return;
 
       countedSpecs.add(specKey);
@@ -342,29 +375,37 @@
     }
 
     function appendChunk(chunk) {
-      console.log('CHUNK RECEBIDO:', JSON.stringify(chunk));
-
       const ansiCleanChunk = chunk.replace(/\x1B\[[0-9;]*m/g, '');
       const lines = ansiCleanChunk.split(/\r?\n/);
 
       lines.forEach((line) => {
         const trimmed = line.trim();
-        if (!trimmed) return;
 
-        console.log('LINHA TRATADA:', trimmed);
+        if (!trimmed) return;
 
         let type = 'info';
 
         if (/CypressError|AssertionError|TypeError|failed|failing|error|timed out/i.test(trimmed)) {
           type = 'error';
-        } else if (/passing|passed|success/i.test(trimmed)) {
+        } else if (/passing|passed|success|PREÇO/i.test(trimmed)) {
           type = 'success';
         }
 
         appendLog(trimmed, type);
 
-        // Exemplo Cypress: "Running:  login.cy.js (1 of 4)"
+        const precoMatch = trimmed.match(/PREÇO:\s*(R\$\s*[\d.,]+)/i);
+
+        if (precoMatch) {
+          addPrice(
+            `Ambiente: ${currentRun.env ? currentRun.env.toUpperCase() : '-'}\n` +
+            `UF: SP\n` +
+            `Produto: Curso Teórico EaD Complementar\n` +
+            `Preço: ${precoMatch[1]}`
+          );
+        }
+
         const runningMatch = trimmed.match(/Running:\s+(.+?)(?:\s+\(\d+\s+of\s+\d+\))?$/i);
+
         if (runningMatch) {
           commitCurrentSpecResult();
           currentSpecFile = normalizeSpecFile(runningMatch[1]);
@@ -372,8 +413,8 @@
           return;
         }
 
-        // Exemplo Cypress: "Spec Ran: cypress\e2e\login.cy.js"
         const specRanMatch = trimmed.match(/Spec Ran:\s+(.+)$/i);
+
         if (specRanMatch) {
           currentSpecFile = normalizeSpecFile(specRanMatch[1]);
           commitCurrentSpecResult();
@@ -385,7 +426,6 @@
           return;
         }
 
-        // Bloco de resultado do Cypress por arquivo/spec.
         const testsMatch = trimmed.match(/Tests:\s+(\d+)/i);
         const passingBlockMatch = trimmed.match(/Passing:\s+(\d+)/i);
         const failingBlockMatch = trimmed.match(/Failing:\s+(\d+)/i);
@@ -410,7 +450,6 @@
           return;
         }
 
-        // Erros reais exibidos no painel de falhas com o arquivo atual.
         if (/CypressError|AssertionError|TypeError|ESOCKETTIMEDOUT|Timed out retrying/i.test(trimmed)) {
           addFailure(trimmed, currentSpecFile);
         }
@@ -475,10 +514,12 @@
 
         if (!response.ok) {
           const data = await response.json();
+
           appendLog(data.error || 'Erro ao iniciar execução.', 'error');
           sumFinal.textContent = 'Erro';
           setErrorState('Status: erro');
           setRunningState(false, null);
+
           return;
         }
 
@@ -487,9 +528,11 @@
 
         while (true) {
           const { done, value } = await reader.read();
+
           if (done) break;
 
           const chunk = decoder.decode(value, { stream: true });
+
           appendChunk(chunk);
         }
 
@@ -498,15 +541,21 @@
 
         if (currentRun.failed > 0) {
           sumFinal.textContent = `Falhou (${currentRun.failed})`;
+
           appendLog(
             `Execução ${env.toUpperCase()} finalizada com ${currentRun.failed} falha(s).`,
             'error'
           );
         } else if (currentRun.total > 0) {
           sumFinal.textContent = 'Sucesso';
-          appendLog(`Execução ${env.toUpperCase()} finalizada com sucesso.`, 'success');
+
+          appendLog(
+            `Execução ${env.toUpperCase()} finalizada com sucesso.`,
+            'success'
+          );
         } else {
           sumFinal.textContent = 'Sem dados';
+
           appendLog(
             `Execução ${env.toUpperCase()} finalizada, mas o parser não encontrou resultados de testes.`,
             'info'
@@ -531,6 +580,7 @@
 
     btnDev.addEventListener('click', () => runTest('dev'));
     btnProd.addEventListener('click', () => runTest('prod'));
+
     btnClear.addEventListener('click', () => {
       output.textContent = '';
     });

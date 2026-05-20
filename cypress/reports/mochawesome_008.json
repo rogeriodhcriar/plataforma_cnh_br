@@ -5,9 +5,9 @@
     "passes": 2,
     "pending": 0,
     "failures": 0,
-    "start": "2026-05-13T17:29:06.013Z",
-    "end": "2026-05-13T17:29:13.734Z",
-    "duration": 7721,
+    "start": "2026-05-20T11:11:44.189Z",
+    "end": "2026-05-20T11:11:51.987Z",
+    "duration": 7798,
     "testsRegistered": 2,
     "passPercent": 100,
     "pendingPercent": 0,
@@ -18,7 +18,7 @@
   },
   "results": [
     {
-      "uuid": "6ccb28a5-70ee-4833-80d2-844553d14066",
+      "uuid": "51ee2344-ec59-4bdc-936e-6de65883d577",
       "title": "",
       "fullFile": "cypress\\e2e\\cfc\\painel-da-autoescola.cy.js",
       "file": "cypress\\e2e\\cfc\\painel-da-autoescola.cy.js",
@@ -27,7 +27,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "e97cbbd4-39a0-4298-9cbf-d280eab734be",
+          "uuid": "a69e0984-4777-4eec-b0f2-7e725e88f5b0",
           "title": "Painel da Autoescola - CFC",
           "fullFile": "",
           "file": "",
@@ -38,7 +38,7 @@
               "title": "deve acessar a página do Painel da Autoescola",
               "fullTitle": "Painel da Autoescola - CFC deve acessar a página do Painel da Autoescola",
               "timedOut": null,
-              "duration": 6410,
+              "duration": 6392,
               "state": "passed",
               "speed": "medium",
               "pass": true,
@@ -47,8 +47,8 @@
               "context": null,
               "code": "cy.url().should('include', '/cfc/dashboard');",
               "err": {},
-              "uuid": "87fbd7f3-f288-42f7-9f1f-879f754fdc68",
-              "parentUUID": "e97cbbd4-39a0-4298-9cbf-d280eab734be",
+              "uuid": "d10ac8cd-0863-490b-948a-2afea7d5a324",
+              "parentUUID": "a69e0984-4777-4eec-b0f2-7e725e88f5b0",
               "isHook": false,
               "skipped": false
             },
@@ -56,7 +56,7 @@
               "title": "deve exibir informações do Painel da Autoescola",
               "fullTitle": "Painel da Autoescola - CFC deve exibir informações do Painel da Autoescola",
               "timedOut": null,
-              "duration": 1199,
+              "duration": 1315,
               "state": "passed",
               "speed": "fast",
               "pass": true,
@@ -65,21 +65,21 @@
               "context": null,
               "code": "cy.contains('h1', 'Painel da Autoescola').should('be.visible');",
               "err": {},
-              "uuid": "aa4f87ab-57e1-44c9-b076-39ee25285780",
-              "parentUUID": "e97cbbd4-39a0-4298-9cbf-d280eab734be",
+              "uuid": "2efb125a-2f82-496e-8ee5-ed3de7a22320",
+              "parentUUID": "a69e0984-4777-4eec-b0f2-7e725e88f5b0",
               "isHook": false,
               "skipped": false
             }
           ],
           "suites": [],
           "passes": [
-            "87fbd7f3-f288-42f7-9f1f-879f754fdc68",
-            "aa4f87ab-57e1-44c9-b076-39ee25285780"
+            "d10ac8cd-0863-490b-948a-2afea7d5a324",
+            "2efb125a-2f82-496e-8ee5-ed3de7a22320"
           ],
           "failures": [],
           "pending": [],
           "skipped": [],
-          "duration": 7609,
+          "duration": 7707,
           "root": false,
           "rootEmpty": false,
           "_timeout": 2000

@@ -5,9 +5,9 @@
     "passes": 1,
     "pending": 0,
     "failures": 0,
-    "start": "2026-05-13T17:28:06.870Z",
-    "end": "2026-05-13T17:28:12.492Z",
-    "duration": 5622,
+    "start": "2026-05-20T11:10:44.230Z",
+    "end": "2026-05-20T11:10:49.005Z",
+    "duration": 4775,
     "testsRegistered": 1,
     "passPercent": 100,
     "pendingPercent": 0,
@@ -18,7 +18,7 @@
   },
   "results": [
     {
-      "uuid": "53255193-4fe1-46ce-b064-c541a607f4ad",
+      "uuid": "dbfdbd1c-5506-4bac-8892-dc83fb536164",
       "title": "",
       "fullFile": "cypress\\e2e\\login.cy.js",
       "file": "cypress\\e2e\\login.cy.js",
@@ -27,7 +27,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "3afda6b4-5500-4028-bb7b-b721a50d2014",
+          "uuid": "5a85d4f9-ec2e-4f7f-911b-0c0a7d240ee1",
           "title": "Login",
           "fullFile": "",
           "file": "",
@@ -38,29 +38,29 @@
               "title": "deve realizar login com sucesso",
               "fullTitle": "Login deve realizar login com sucesso",
               "timedOut": null,
-              "duration": 5553,
+              "duration": 4686,
               "state": "passed",
-              "speed": "medium",
+              "speed": "fast",
               "pass": true,
               "fail": false,
               "pending": false,
               "context": null,
               "code": "const ambiente = Cypress.env('ambiente') || 'dev';\ncy.fixture(`${ambiente}.json`).then(data => {\n  const usuario = data.usuarios.aluno;\n  cy.login(usuario.email, usuario.senha);\n  cy.location('pathname', {\n    timeout: 15000\n  }).should('not.eq', '/login');\n});",
               "err": {},
-              "uuid": "36311b7d-257e-4cb3-9b4b-0907830d0e8b",
-              "parentUUID": "3afda6b4-5500-4028-bb7b-b721a50d2014",
+              "uuid": "23562b86-b63c-4d0b-b4c4-a475abe3a717",
+              "parentUUID": "5a85d4f9-ec2e-4f7f-911b-0c0a7d240ee1",
               "isHook": false,
               "skipped": false
             }
           ],
           "suites": [],
           "passes": [
-            "36311b7d-257e-4cb3-9b4b-0907830d0e8b"
+            "23562b86-b63c-4d0b-b4c4-a475abe3a717"
           ],
           "failures": [],
           "pending": [],
           "skipped": [],
-          "duration": 5553,
+          "duration": 4686,
           "root": false,
           "rootEmpty": false,
           "_timeout": 2000

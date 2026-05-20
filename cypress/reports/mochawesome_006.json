@@ -5,9 +5,9 @@
     "passes": 2,
     "pending": 0,
     "failures": 0,
-    "start": "2026-05-13T17:28:41.195Z",
-    "end": "2026-05-13T17:28:48.058Z",
-    "duration": 6863,
+    "start": "2026-05-20T11:11:17.687Z",
+    "end": "2026-05-20T11:11:24.553Z",
+    "duration": 6866,
     "testsRegistered": 2,
     "passPercent": 100,
     "pendingPercent": 0,
@@ -18,7 +18,7 @@
   },
   "results": [
     {
-      "uuid": "cf75fe00-2cc5-48c7-a719-44d8f7705d30",
+      "uuid": "b6eb8600-a7d4-4f19-a6b8-ff10eb5ba14a",
       "title": "",
       "fullFile": "cypress\\e2e\\aluno\\minhas-atividades.cy.js",
       "file": "cypress\\e2e\\aluno\\minhas-atividades.cy.js",
@@ -27,7 +27,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "d2f5022d-3e8b-4ae7-b8d2-b20ce4c95ca4",
+          "uuid": "94cbb3ed-a45a-40f5-8767-396a7ba35bf4",
           "title": "Minhas Atividades - Aluno",
           "fullFile": "",
           "file": "",
@@ -38,7 +38,7 @@
               "title": "deve acessar a página de atividades",
               "fullTitle": "Minhas Atividades - Aluno deve acessar a página de atividades",
               "timedOut": null,
-              "duration": 5472,
+              "duration": 5540,
               "state": "passed",
               "speed": "medium",
               "pass": true,
@@ -47,8 +47,8 @@
               "context": null,
               "code": "cy.url().should('include', '/minhas-atividades');",
               "err": {},
-              "uuid": "1110b88b-2a88-4b9d-a4dd-d55f92e68b73",
-              "parentUUID": "d2f5022d-3e8b-4ae7-b8d2-b20ce4c95ca4",
+              "uuid": "fbfa1353-79ba-40fb-a0f9-a4233d0d3ca5",
+              "parentUUID": "94cbb3ed-a45a-40f5-8767-396a7ba35bf4",
               "isHook": false,
               "skipped": false
             },
@@ -56,7 +56,7 @@
               "title": "deve exibir informações de atividades",
               "fullTitle": "Minhas Atividades - Aluno deve exibir informações de atividades",
               "timedOut": null,
-              "duration": 1300,
+              "duration": 1258,
               "state": "passed",
               "speed": "fast",
               "pass": true,
@@ -65,21 +65,21 @@
               "context": null,
               "code": "cy.contains('h1', 'Minhas Atividades').should('be.visible');",
               "err": {},
-              "uuid": "fe295e02-98a9-459b-b5f6-b4129f164250",
-              "parentUUID": "d2f5022d-3e8b-4ae7-b8d2-b20ce4c95ca4",
+              "uuid": "53208ae7-5346-46a5-9d97-97050fbdb067",
+              "parentUUID": "94cbb3ed-a45a-40f5-8767-396a7ba35bf4",
               "isHook": false,
               "skipped": false
             }
           ],
           "suites": [],
           "passes": [
-            "1110b88b-2a88-4b9d-a4dd-d55f92e68b73",
-            "fe295e02-98a9-459b-b5f6-b4129f164250"
+            "fbfa1353-79ba-40fb-a0f9-a4233d0d3ca5",
+            "53208ae7-5346-46a5-9d97-97050fbdb067"
           ],
           "failures": [],
           "pending": [],
           "skipped": [],
-          "duration": 6772,
+          "duration": 6798,
           "root": false,
           "rootEmpty": false,
           "_timeout": 2000

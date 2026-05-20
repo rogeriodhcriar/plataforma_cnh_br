@@ -5,9 +5,9 @@
     "passes": 3,
     "pending": 0,
     "failures": 0,
-    "start": "2026-05-13T17:27:29.659Z",
-    "end": "2026-05-13T17:27:51.500Z",
-    "duration": 21841,
+    "start": "2026-05-20T11:10:10.193Z",
+    "end": "2026-05-20T11:10:32.135Z",
+    "duration": 21942,
     "testsRegistered": 3,
     "passPercent": 100,
     "pendingPercent": 0,
@@ -18,7 +18,7 @@
   },
   "results": [
     {
-      "uuid": "eacd7fdd-01ef-42a0-a18b-2b25fe915c8b",
+      "uuid": "202cc808-162c-4e7e-9e4f-2d861a9c1372",
       "title": "",
       "fullFile": "cypress\\e2e\\cadastro-email.cy.js",
       "file": "cypress\\e2e\\cadastro-email.cy.js",
@@ -27,7 +27,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "f78f32e8-a41e-42dc-a5b5-d3042c570dc8",
+          "uuid": "521669b5-cb8c-497c-8795-d207ce25f185",
           "title": "Cadastro por e-mail",
           "fullFile": "",
           "file": "",
@@ -38,7 +38,7 @@
               "title": "deve cadastrar um aluno com sucesso",
               "fullTitle": "Cadastro por e-mail deve cadastrar um aluno com sucesso",
               "timedOut": null,
-              "duration": 7316,
+              "duration": 7245,
               "state": "passed",
               "speed": "medium",
               "pass": true,
@@ -47,8 +47,8 @@
               "context": null,
               "code": "const usuario = (0, _userFactory.gerarUsuario)('aluno');\n_CadastroPage.default.visit('aluno');\n_CadastroPage.default.selecionarTipoCadastro('Aluno');\n_CadastroPage.default.preencherUsuario(usuario);\n_CadastroPage.default.submit('Aluno');\n_CadastroPage.default.validarCadastroSucesso();\ncy.task('saveUser', {\n  ambiente,\n  tipo: 'aluno',\n  usuario\n});",
               "err": {},
-              "uuid": "89d7379e-f08c-419a-966a-e2b39da612dc",
-              "parentUUID": "f78f32e8-a41e-42dc-a5b5-d3042c570dc8",
+              "uuid": "675e57b6-c468-43d4-bf62-59c119e0f335",
+              "parentUUID": "521669b5-cb8c-497c-8795-d207ce25f185",
               "isHook": false,
               "skipped": false
             },
@@ -56,7 +56,7 @@
               "title": "deve cadastrar um instrutor com sucesso",
               "fullTitle": "Cadastro por e-mail deve cadastrar um instrutor com sucesso",
               "timedOut": null,
-              "duration": 5178,
+              "duration": 5831,
               "state": "passed",
               "speed": "medium",
               "pass": true,
@@ -65,8 +65,8 @@
               "context": null,
               "code": "const usuario = (0, _userFactory.gerarUsuario)('instrutor');\n_CadastroPage.default.visit('instrutor');\n_CadastroPage.default.preencherUsuario(usuario);\n_CadastroPage.default.submit('Instrutor');\n_CadastroPage.default.validarCadastroSucesso();\ncy.task('saveUser', {\n  ambiente,\n  tipo: 'instrutor',\n  usuario\n});",
               "err": {},
-              "uuid": "2d02ce01-fcc4-4556-996e-2e631de45f0e",
-              "parentUUID": "f78f32e8-a41e-42dc-a5b5-d3042c570dc8",
+              "uuid": "802924b0-c378-47f8-8552-786e55556c38",
+              "parentUUID": "521669b5-cb8c-497c-8795-d207ce25f185",
               "isHook": false,
               "skipped": false
             },
@@ -74,7 +74,7 @@
               "title": "deve cadastrar um cfc com sucesso",
               "fullTitle": "Cadastro por e-mail deve cadastrar um cfc com sucesso",
               "timedOut": null,
-              "duration": 8815,
+              "duration": 8647,
               "state": "passed",
               "speed": "medium",
               "pass": true,
@@ -83,22 +83,22 @@
               "context": null,
               "code": "const cfc = (0, _cfcFactory.gerarCFC)();\n_CadastroPage.default.visit('cfc');\n_CadastroPage.default.preencherCFC(cfc);\n_CadastroPage.default.submit('CFC');\n_CadastroPage.default.validarCadastroSucesso();\ncy.task('saveUser', {\n  ambiente,\n  tipo: 'cfc',\n  usuario: cfc\n});",
               "err": {},
-              "uuid": "0db76f44-3f30-401b-a5f1-6a94e62b872e",
-              "parentUUID": "f78f32e8-a41e-42dc-a5b5-d3042c570dc8",
+              "uuid": "fa20d362-bfe3-40db-b7e6-008c876f467c",
+              "parentUUID": "521669b5-cb8c-497c-8795-d207ce25f185",
               "isHook": false,
               "skipped": false
             }
           ],
           "suites": [],
           "passes": [
-            "89d7379e-f08c-419a-966a-e2b39da612dc",
-            "2d02ce01-fcc4-4556-996e-2e631de45f0e",
-            "0db76f44-3f30-401b-a5f1-6a94e62b872e"
+            "675e57b6-c468-43d4-bf62-59c119e0f335",
+            "802924b0-c378-47f8-8552-786e55556c38",
+            "fa20d362-bfe3-40db-b7e6-008c876f467c"
           ],
           "failures": [],
           "pending": [],
           "skipped": [],
-          "duration": 21309,
+          "duration": 21723,
           "root": false,
           "rootEmpty": false,
           "_timeout": 2000

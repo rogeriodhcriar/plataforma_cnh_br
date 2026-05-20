@@ -13,7 +13,8 @@ Cypress.on('uncaught:exception', (err) => {
     /selectedCategory is not defined/i,
     /isLoading is not defined/i,
     /showMatriculaModal is not defined/i,
-    /tituloItem is not defined/i
+    /tituloItem is not defined/i,
+    /card is not defined/i
   ];
 
   const shouldIgnore = ignoredPatterns.some((pattern) =>

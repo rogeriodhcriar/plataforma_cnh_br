@@ -67,3 +67,29 @@ Cypress.Commands.add('loginAs', (tipo) => {
     }
   });
 });
+
+
+Cypress.Commands.add('salvarPrecoProduto', (ambiente, uf, categoria, produto, preco) => {
+  const filePath = 'cypress/fixtures/precos-servicos.json';
+
+  cy.readFile(filePath, { timeout: 1000, log: false })
+    .then((dados) => dados)
+    .then(null, () => ({}))
+    .then((dados) => {
+      const novoDados = {
+        ...dados,
+        [ambiente]: {
+          ...(dados[ambiente] || {}),
+          [uf]: {
+            ...((dados[ambiente] || {})[uf] || {}),
+            [categoria]: {
+              ...(((dados[ambiente] || {})[uf] || {})[categoria] || {}),
+              [produto]: preco
+            }
+          }
+        }
+      };
+
+      cy.writeFile(filePath, novoDados);
+    });
+});

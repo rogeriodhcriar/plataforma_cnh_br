@@ -5,9 +5,9 @@
     "passes": 2,
     "pending": 0,
     "failures": 0,
-    "start": "2026-05-13T17:29:34.615Z",
-    "end": "2026-05-13T17:29:41.992Z",
-    "duration": 7377,
+    "start": "2026-05-20T11:12:12.500Z",
+    "end": "2026-05-20T11:12:19.848Z",
+    "duration": 7348,
     "testsRegistered": 2,
     "passPercent": 100,
     "pendingPercent": 0,
@@ -18,7 +18,7 @@
   },
   "results": [
     {
-      "uuid": "6413e4ad-9c66-4e82-aa00-ad55f782c834",
+      "uuid": "8bdce61f-05b5-4d2a-baea-37dd60e29a30",
       "title": "",
       "fullFile": "cypress\\e2e\\instrutor\\meu-calendario-pratico.cy.js",
       "file": "cypress\\e2e\\instrutor\\meu-calendario-pratico.cy.js",
@@ -27,7 +27,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "61ae9a7a-4018-4f7c-8e22-fa2fe040b881",
+          "uuid": "c23acd9c-d1c6-4470-b634-755b097ba7fd",
           "title": "Meu Calendário Prático - Instrutor",
           "fullFile": "",
           "file": "",
@@ -38,7 +38,7 @@
               "title": "deve acessar a página de Meu Calendário Prático",
               "fullTitle": "Meu Calendário Prático - Instrutor deve acessar a página de Meu Calendário Prático",
               "timedOut": null,
-              "duration": 5939,
+              "duration": 5997,
               "state": "passed",
               "speed": "medium",
               "pass": true,
@@ -47,8 +47,8 @@
               "context": null,
               "code": "cy.url().should('include', '/meu-calendario-pratico');",
               "err": {},
-              "uuid": "6ecb5186-559b-4ec4-ae8a-23067392bad9",
-              "parentUUID": "61ae9a7a-4018-4f7c-8e22-fa2fe040b881",
+              "uuid": "a07e0643-a4a8-4477-95c1-be6a7a1eb2b3",
+              "parentUUID": "c23acd9c-d1c6-4470-b634-755b097ba7fd",
               "isHook": false,
               "skipped": false
             },
@@ -56,7 +56,7 @@
               "title": "deve exibir informações do Meu Calendário Prático",
               "fullTitle": "Meu Calendário Prático - Instrutor deve exibir informações do Meu Calendário Prático",
               "timedOut": null,
-              "duration": 1344,
+              "duration": 1259,
               "state": "passed",
               "speed": "fast",
               "pass": true,
@@ -65,21 +65,21 @@
               "context": null,
               "code": "cy.contains('h1', 'Meu Calendário Prático').should('be.visible');",
               "err": {},
-              "uuid": "8e3f8ab0-c376-420c-a5c6-33e000524451",
-              "parentUUID": "61ae9a7a-4018-4f7c-8e22-fa2fe040b881",
+              "uuid": "5ae8b4d3-ac2c-45af-9dfa-34132a0225bd",
+              "parentUUID": "c23acd9c-d1c6-4470-b634-755b097ba7fd",
               "isHook": false,
               "skipped": false
             }
           ],
           "suites": [],
           "passes": [
-            "6ecb5186-559b-4ec4-ae8a-23067392bad9",
-            "8e3f8ab0-c376-420c-a5c6-33e000524451"
+            "a07e0643-a4a8-4477-95c1-be6a7a1eb2b3",
+            "5ae8b4d3-ac2c-45af-9dfa-34132a0225bd"
           ],
           "failures": [],
           "pending": [],
           "skipped": [],
-          "duration": 7283,
+          "duration": 7256,
           "root": false,
           "rootEmpty": false,
           "_timeout": 2000
