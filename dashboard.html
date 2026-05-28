@@ -377,6 +377,8 @@
     function appendChunk(chunk) {
       const ansiCleanChunk = chunk.replace(/\x1B\[[0-9;]*m/g, '');
       const lines = ansiCleanChunk.split(/\r?\n/);
+      let currentUF = '-';
+      let currentProduto = '-';
 
       lines.forEach((line) => {
         const trimmed = line.trim();
@@ -393,15 +395,25 @@
 
         appendLog(trimmed, type);
 
+        const ufMatch = trimmed.match(/UF:\s*([A-Z]{2})/i);
+          if (ufMatch) {
+            currentUF = ufMatch[1];
+          }
+
+        const produtoMatch = trimmed.match(/PRODUTO:\s*(.+)/i);
+          if (produtoMatch) {
+            currentProduto = produtoMatch[1];
+          }
+
         const precoMatch = trimmed.match(/PREÇO:\s*(R\$\s*[\d.,]+)/i);
 
         if (precoMatch) {
           addPrice(
             `Ambiente: ${currentRun.env ? currentRun.env.toUpperCase() : '-'}\n` +
-            `UF: SP\n` +
-            `Produto: Curso Teórico EaD Complementar\n` +
+            `UF: ${currentUF}\n` +
+            `Produto: ${currentProduto}\n` +
             `Preço: ${precoMatch[1]}`
-          );
+        );
         }
 
         const runningMatch = trimmed.match(/Running:\s+(.+?)(?:\s+\(\d+\s+of\s+\d+\))?$/i);

@@ -5,9 +5,9 @@
     "passes": 2,
     "pending": 0,
     "failures": 0,
-    "start": "2026-05-20T11:10:39.316Z",
-    "end": "2026-05-20T11:10:42.307Z",
-    "duration": 2991,
+    "start": "2026-05-28T11:46:39.238Z",
+    "end": "2026-05-28T11:46:42.270Z",
+    "duration": 3032,
     "testsRegistered": 2,
     "passPercent": 100,
     "pendingPercent": 0,
@@ -18,7 +18,7 @@
   },
   "results": [
     {
-      "uuid": "22315bdf-d70c-4cc0-be14-92120c6ef6db",
+      "uuid": "3e5b03d9-9a66-438a-b69d-7ff8b537f2eb",
       "title": "",
       "fullFile": "cypress\\e2e\\conheca-criar.cy.js",
       "file": "cypress\\e2e\\conheca-criar.cy.js",
@@ -27,7 +27,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "13f1b1d2-d3c4-4fdc-8df7-c57bd8dddde9",
+          "uuid": "c9aa73e3-133f-409c-bad5-4975e562dfe5",
           "title": "Navegação",
           "fullFile": "",
           "file": "",
@@ -38,7 +38,7 @@
               "title": "Deve exibir home da Plataforma CNH do Brasil",
               "fullTitle": "Navegação Deve exibir home da Plataforma CNH do Brasil",
               "timedOut": null,
-              "duration": 868,
+              "duration": 918,
               "state": "passed",
               "speed": "fast",
               "pass": true,
@@ -47,8 +47,8 @@
               "context": null,
               "code": "cy.contains('h1', 'Jornada').should('be.visible');\ncy.step('Verificando exibição do título Jornada na home da Plataforma CNH do Brasil');",
               "err": {},
-              "uuid": "c8ea02ab-c1ef-4a00-8d2f-0c3e65ecb179",
-              "parentUUID": "13f1b1d2-d3c4-4fdc-8df7-c57bd8dddde9",
+              "uuid": "f8833750-ec71-479d-944a-eff69eab135c",
+              "parentUUID": "c9aa73e3-133f-409c-bad5-4975e562dfe5",
               "isHook": false,
               "skipped": false
             },
@@ -56,7 +56,7 @@
               "title": "Deve acessar a página de \"Conheça a Criar\"",
               "fullTitle": "Navegação Deve acessar a página de \"Conheça a Criar\"",
               "timedOut": null,
-              "duration": 1971,
+              "duration": 2010,
               "state": "passed",
               "speed": "fast",
               "pass": true,
@@ -65,21 +65,21 @@
               "context": null,
               "code": "cy.contains('a', 'Conheça a CRIAR').should('be.visible').click();\ncy.url().should('include', '/conheca-criar');\ncy.contains('h1', 'Conheça o GRUPO CRIAR').should('be.visible');\ncy.step('Verificando navegação e exibição da página \"Conheça a CRIAR\"');",
               "err": {},
-              "uuid": "c0151b55-0182-4075-a32b-0561b9d323a2",
-              "parentUUID": "13f1b1d2-d3c4-4fdc-8df7-c57bd8dddde9",
+              "uuid": "ee3d7941-e7b1-442b-92ca-00e70a7a1a7e",
+              "parentUUID": "c9aa73e3-133f-409c-bad5-4975e562dfe5",
               "isHook": false,
               "skipped": false
             }
           ],
           "suites": [],
           "passes": [
-            "c8ea02ab-c1ef-4a00-8d2f-0c3e65ecb179",
-            "c0151b55-0182-4075-a32b-0561b9d323a2"
+            "f8833750-ec71-479d-944a-eff69eab135c",
+            "ee3d7941-e7b1-442b-92ca-00e70a7a1a7e"
           ],
           "failures": [],
           "pending": [],
           "skipped": [],
-          "duration": 2839,
+          "duration": 2928,
           "root": false,
           "rootEmpty": false,
           "_timeout": 2000

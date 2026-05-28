@@ -1,8 +1,8 @@
 {
-  "prod": {
-    "SP": {
+  "dev": {
+    "PE": {
       "primeiraHabilitacao": {
-        "cursoTeoricoEadComplementar": "R$ 99,90"
+        "reciclagemDeCondutoresInfratores": "R$ 120,00"
       }
     }
   }
