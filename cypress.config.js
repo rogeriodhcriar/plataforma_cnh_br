@@ -1,17 +1,45 @@
 const { defineConfig } = require('cypress');
 const dotenv = require('dotenv');
+
 const mailTasks = require('./cypress/support/tasks/mailTasks');
 const userTasks = require('./cypress/support/tasks/userTasks');
+
+const createBundler = require('@bahmutov/cypress-esbuild-preprocessor');
+const {
+  addCucumberPreprocessorPlugin
+} = require('@badeball/cypress-cucumber-preprocessor');
+
+const {
+  createEsbuildPlugin
+} = require('@badeball/cypress-cucumber-preprocessor/esbuild');
 
 dotenv.config();
 
 module.exports = defineConfig({
   e2e: {
-    setupNodeEvents(on, config) {
+    specPattern: 'cypress/e2e/features/**/*.feature',
+
+    env: {
+      stepDefinitions: 'cypress/e2e/steps/**/*.steps.js'
+    },
+
+    async setupNodeEvents(on, config) {
+
+      await addCucumberPreprocessorPlugin(on, config);
+
+      on(
+        'file:preprocessor',
+        createBundler({
+          plugins: [createEsbuildPlugin(config)]
+        })
+      );
+
       const ambiente = config.env.ambiente || 'dev';
 
       if (!['dev', 'prod'].includes(ambiente)) {
-        throw new Error(`Ambiente inválido: ${ambiente}. Use "dev" ou "prod".`);
+        throw new Error(
+          `Ambiente inválido: ${ambiente}. Use "dev" ou "prod".`
+        );
       }
 
       config.baseUrl =
@@ -36,6 +64,7 @@ module.exports = defineConfig({
     chromeWebSecurity: false,
 
     reporter: 'mochawesome',
+
     reporterOptions: {
       reportDir: 'cypress/reports',
       overwrite: false,

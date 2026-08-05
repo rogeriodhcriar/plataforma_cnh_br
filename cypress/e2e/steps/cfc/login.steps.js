@@ -1,0 +1,1 @@
+cy.login(usuario.email, usuario.senha)
