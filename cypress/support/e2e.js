@@ -1,5 +1,9 @@
 import './commands';
 
+import { registerExceptionHandler } from "./exceptions";
+
+registerExceptionHandler();
+
 Cypress.on('uncaught:exception', (err) => {
   const ignoredPatterns = [
     /Cannot read properties of null/i,

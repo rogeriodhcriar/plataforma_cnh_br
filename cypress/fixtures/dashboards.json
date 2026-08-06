@@ -1,0 +1,17 @@
+{
+  "aluno": {
+    "url": "/minhas-atividades",
+    "title": "Minhas Atividades",
+    "subtitle": "Escolha o serviço que deseja acessar ou contratar."
+  },
+  "instrutor": {
+    "url": "/meu-calendario-pratico",
+    "title": "Meu Calendário Prático",
+    "subtitle": "Gerencie sua agenda de aulas e exames."
+  },
+  "cfc": {
+    "url": "/cfc/dashboard",
+    "title": "Painel da Autoescola",
+    "subtitle": "Gerencie seus instrutores e matrículas com facilidade."
+  }
+}

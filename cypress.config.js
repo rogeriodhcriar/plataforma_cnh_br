@@ -17,11 +17,10 @@ dotenv.config();
 
 module.exports = defineConfig({
   e2e: {
-    specPattern: 'cypress/e2e/features/**/*.feature',
-
-    env: {
-      stepDefinitions: 'cypress/e2e/steps/**/*.steps.js'
-    },
+    specPattern: [
+      "cypress/e2e/**/*.cy.js",
+      "cypress/features/**/*.feature"
+    ],
 
     async setupNodeEvents(on, config) {
 

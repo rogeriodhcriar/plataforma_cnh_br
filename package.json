@@ -5,6 +5,10 @@
   "scripts": {
     "clean:all": "rimraf cypress/reports cypress/logs && node -e \"require('fs').mkdirSync('cypress/reports',{recursive:true}); require('fs').mkdirSync('cypress/logs',{recursive:true})\"",
     "test:dev": "cypress run --env ambiente=dev",
+    "cy:open": "cypress open",
+    "cy:dev": "cypress open --env ambiente=dev",
+    "cy:prod": "cypress open --env ambiente=prod",
+    "bdd": "cypress run --spec \"cypress/features/**/*.feature\"",
     "test:prod": "cypress run --env ambiente=prod",
     "test:report:dev": "npm run clean:all && npm run test:dev && node merge-reports.js",
     "test:report:prod": "npm run clean:all && npm run test:prod && node merge-reports.js",
