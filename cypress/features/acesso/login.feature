@@ -4,7 +4,7 @@ Feature: Login
   Quero realizar minha autenticação
   Para acessar o sistema
 
-  Scenario Outline: Login com sucesso
+  Scenario Outline: Login com sucesso - <descricao>
 
     Given que o usuário acessa a página de login
     When informa as credenciais do perfil "<perfil>"
@@ -12,7 +12,7 @@ Feature: Login
     Then deve visualizar a página inicial do perfil "<perfil>"
 
     Examples:
-      | perfil     |
-      | aluno      |
-      | instrutor  |
-      | cfc        |
+  | descricao | perfil     |
+  | Aluno     | aluno      |
+  | Instrutor | instrutor  |
+  | CFC       | cfc        |

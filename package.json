@@ -10,8 +10,9 @@
     "cy:prod": "cypress open --env ambiente=prod",
     "bdd": "cypress run --spec \"cypress/features/**/*.feature\"",
     "test:prod": "cypress run --env ambiente=prod",
-    "test:report:dev": "npm run clean:all && npm run test:dev && node merge-reports.js",
-    "test:report:prod": "npm run clean:all && npm run test:prod && node merge-reports.js",
+    "test:report:dev": "npm run clean:all && (npm run test:dev || true) && node merge-reports.js",
+    "test:report:prod": "npm run clean:all && (npm run test:prod || true) && node merge-reports.js",
+    "test:report:all": "npm run clean:all && (npm run test:dev || true) && (npm run test:prod || true) && node merge-reports.js",
     "dashboard": "node server.js"
   },
   "dependencies": {

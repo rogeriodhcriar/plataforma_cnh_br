@@ -1,10 +1,9 @@
-import './commands';
-
+import "./commands";
 import { registerExceptionHandler } from "./exceptions";
 
 registerExceptionHandler();
 
-Cypress.on('uncaught:exception', (err) => {
+Cypress.on("uncaught:exception", (err) => {
   const ignoredPatterns = [
     /Cannot read properties of null/i,
     /Invalid left-hand side in assignment/i,
@@ -26,7 +25,7 @@ Cypress.on('uncaught:exception', (err) => {
 
   if (shouldIgnore) {
     Cypress.log({
-      name: 'IGNORED ERROR',
+      name: "IGNORED ERROR",
       message: err.message
     });
     return false;

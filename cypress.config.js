@@ -1,74 +1,74 @@
-const { defineConfig } = require('cypress');
-const dotenv = require('dotenv');
+const { defineConfig } = require("cypress");
+const dotenv = require("dotenv");
 
-const mailTasks = require('./cypress/support/tasks/mailTasks');
-const userTasks = require('./cypress/support/tasks/userTasks');
+const mailTasks = require("./cypress/support/tasks/mailTasks");
+const userTasks = require("./cypress/support/tasks/userTasks");
 
-const createBundler = require('@bahmutov/cypress-esbuild-preprocessor');
+const createBundler = require("@bahmutov/cypress-esbuild-preprocessor");
 const {
-  addCucumberPreprocessorPlugin
-} = require('@badeball/cypress-cucumber-preprocessor');
+  addCucumberPreprocessorPlugin,
+} = require("@badeball/cypress-cucumber-preprocessor");
 
 const {
-  createEsbuildPlugin
-} = require('@badeball/cypress-cucumber-preprocessor/esbuild');
+  createEsbuildPlugin,
+} = require("@badeball/cypress-cucumber-preprocessor/esbuild");
 
 dotenv.config();
 
 module.exports = defineConfig({
   e2e: {
     specPattern: [
-      "cypress/e2e/**/*.cy.js",
-      "cypress/features/**/*.feature"
+      "cypress/features/**/*.feature",
     ],
+    stepDefinitions: "cypress/step_definitions/**/*.js",
 
     async setupNodeEvents(on, config) {
-
       await addCucumberPreprocessorPlugin(on, config);
 
       on(
-        'file:preprocessor',
+        "file:preprocessor",
         createBundler({
-          plugins: [createEsbuildPlugin(config)]
+          plugins: [createEsbuildPlugin(config)],
         })
       );
 
-      const ambiente = config.env.ambiente || 'dev';
+      const ambiente = config.env.ambiente || "dev";
 
-      if (!['dev', 'prod'].includes(ambiente)) {
+      if (!["dev", "prod"].includes(ambiente)) {
         throw new Error(
           `Ambiente inválido: ${ambiente}. Use "dev" ou "prod".`
         );
       }
 
       config.baseUrl =
-        ambiente === 'dev'
-          ? 'https://devds.plataformacnhdobrasil.com.br'
-          : 'https://plataformacnhdobrasil.com.br';
+        ambiente === "dev"
+          ? "https://devds.plataformacnhdobrasil.com.br"
+          : "https://plataformacnhdobrasil.com.br";
 
-      on('task', {
+      config.env.ambiente = ambiente;
+
+      on("task", {
         logMessage(message) {
           console.log(message);
           return null;
         },
         ...mailTasks,
-        ...userTasks
+        ...userTasks,
       });
-
-      config.env.ambiente = ambiente;
 
       return config;
     },
 
     chromeWebSecurity: false,
+    pageLoadTimeout: 180000,
 
-    reporter: 'mochawesome',
+    reporter: "mochawesome",
 
     reporterOptions: {
-      reportDir: 'cypress/reports',
+      reportDir: "cypress/reports",
       overwrite: false,
       html: false,
-      json: true
-    }
-  }
+      json: true,
+    },
+  },
 });

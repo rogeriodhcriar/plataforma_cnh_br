@@ -1,4 +1,4 @@
-import { getDashboard } from "../support/helpers/dashboardHelper";
+import { getDashboard } from "./dashboardHelper";
 
 class DashboardPage {
 

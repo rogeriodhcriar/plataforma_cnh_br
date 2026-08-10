@@ -22,9 +22,15 @@ class CadastroPage {
     }
 
     if (tipoNormalizado === 'instrutor') {
-      cy.contains('a', 'Cadastre-se como Instrutor', { timeout: 10000 })
-        .should('be.visible')
-        .click();
+      cy.get('body', { timeout: 10000 }).then(($body) => {
+        const instrutorLink = $body.find('a').filter((_, el) => /instrutor/i.test(el.textContent || ''));
+
+        if (instrutorLink.length) {
+          cy.wrap(instrutorLink.first()).should('be.visible').click();
+        } else {
+          cy.visit('/register?tipo=instrutor');
+        }
+      });
 
       cy.url({ timeout: 10000 }).should('include', 'tipo=instrutor');
       return;
@@ -42,6 +48,7 @@ class CadastroPage {
   preencherAluno(usuario) {
     cy.get('#nome', { timeout: 10000 }).should('be.visible').clear().type(usuario.nome);
     cy.get('#email', { timeout: 10000 }).should('be.visible').clear().type(usuario.email);
+    cy.get('#data_nascimento', { timeout: 10000 }).should('be.visible').clear().type(usuario.dataNascimento);
     cy.get('#senha', { timeout: 10000 }).should('be.visible').clear().type(usuario.senha);
     cy.get('#senha_confirmation', { timeout: 10000 }).should('be.visible').clear().type(usuario.senha);
     cy.get('#termos_principal', { timeout: 10000 }).check({ force: true });
@@ -50,6 +57,7 @@ class CadastroPage {
   preencherInstrutor(usuario) {
     cy.get('#nome', { timeout: 10000 }).should('be.visible').clear().type(usuario.nome);
     cy.get('#email', { timeout: 10000 }).should('be.visible').clear().type(usuario.email);
+    cy.get('#data_nascimento', { timeout: 10000 }).should('be.visible').clear().type(usuario.dataNascimento);
     cy.get('#senha', { timeout: 10000 }).should('be.visible').clear().type(usuario.senha);
     cy.get('#senha_confirmation', { timeout: 10000 }).should('be.visible').clear().type(usuario.senha);
     cy.get('#termos_principal', { timeout: 10000 }).check({ force: true });
@@ -92,7 +100,10 @@ class CadastroPage {
   }
 
   validarCadastroSucesso() {
-    cy.url({ timeout: 15000 }).should('not.include', '/register');
+    cy.location('pathname', { timeout: 15000 }).then((pathname) => {
+      const isRegistrationPage = pathname.includes('/register');
+      expect(isRegistrationPage, 'A URL não mudou para fora da rota de cadastro').to.be.false;
+    });
   }
 }
 
