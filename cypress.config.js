@@ -3,8 +3,10 @@ const dotenv = require("dotenv");
 
 const mailTasks = require("./cypress/support/tasks/mailTasks");
 const userTasks = require("./cypress/support/tasks/userTasks");
+const authTasks = require("./cypress/support/tasks/authTasks");
 
 const createBundler = require("@bahmutov/cypress-esbuild-preprocessor");
+
 const {
   addCucumberPreprocessorPlugin,
 } = require("@badeball/cypress-cucumber-preprocessor");
@@ -17,10 +19,11 @@ dotenv.config();
 
 module.exports = defineConfig({
   e2e: {
-    specPattern: [
-      "cypress/features/**/*.feature",
-    ],
-    stepDefinitions: "cypress/step_definitions/**/*.js",
+    specPattern: ["cypress/features/**/*.feature"],
+
+    // Necessário atualmente porque o Cucumber preprocessor
+    // utiliza Cypress.env() internamente.
+    allowCypressEnv: true,
 
     async setupNodeEvents(on, config) {
       await addCucumberPreprocessorPlugin(on, config);
@@ -52,14 +55,17 @@ module.exports = defineConfig({
           console.log(message);
           return null;
         },
+
         ...mailTasks,
         ...userTasks,
+        ...authTasks,
       });
 
       return config;
     },
 
     chromeWebSecurity: false,
+
     pageLoadTimeout: 180000,
 
     reporter: "mochawesome",
