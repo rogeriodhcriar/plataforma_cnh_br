@@ -9,6 +9,16 @@ const summaryPath = path.join(__dirname, 'cypress', 'reports', 'summary.json');
 
 let runningProcess = null;
 let isRunning = false;
+let currentEnvironment = null;
+
+let liveSummary = {
+  totalTests: 0,
+  approved: 0,
+  reprovados: 0,
+  successRate: 0,
+  environment: null,
+  currentTest: null
+};
 
 app.use(express.static(__dirname));
 app.use(express.json());
@@ -19,7 +29,52 @@ app.get('/', (req, res) => {
 
 app.get('/status', (req, res) => {
   res.json({
-    running: isRunning
+    running: isRunning,
+    environment: currentEnvironment
+  });
+});
+
+app.get('/live-summary', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+
+  res.json({
+    running: isRunning,
+    environment: currentEnvironment,
+    ...liveSummary
+  });
+});
+
+app.post('/live-summary/update', (req, res) => {
+  const { testName, state } = req.body;
+
+  if (!testName || !state) {
+    return res.status(400).json({
+      error: 'testName e state são obrigatórios.'
+    });
+  }
+
+  liveSummary.totalTests++;
+
+  if (state === 'passed') {
+    liveSummary.approved++;
+  }
+
+  if (state === 'failed') {
+    liveSummary.reprovados++;
+  }
+
+  liveSummary.successRate =
+    liveSummary.totalTests > 0
+      ? Number(
+          ((liveSummary.approved / liveSummary.totalTests) * 100).toFixed(2)
+        )
+      : 0;
+
+  liveSummary.currentTest = testName;
+
+  res.json({
+    success: true,
+    liveSummary
   });
 });
 
@@ -63,6 +118,17 @@ app.post('/run-test', (req, res) => {
   }
 
   isRunning = true;
+  currentEnvironment = env;
+
+  liveSummary = {
+    totalTests: 0,
+    approved: 0,
+    reprovados: 0,
+    successRate: 0,
+    environment: env,
+    currentTest: null
+  };
+
   runningProcess = spawn(command, { shell: true, cwd: __dirname });
 
   res.setHeader('Content-Type', 'text/plain; charset=utf-8');
@@ -78,6 +144,7 @@ app.post('/run-test', (req, res) => {
   runningProcess.on('close', (code) => {
     isRunning = false;
     runningProcess = null;
+    currentEnvironment = null;
 
     const summary = fs.existsSync(summaryPath)
       ? JSON.parse(fs.readFileSync(summaryPath, 'utf8'))
