@@ -28,6 +28,10 @@ Cypress.on("uncaught:exception", (err) => {
       name: "IGNORED ERROR",
       message: err.message
     });
+
     return false;
   }
+
+  // Muito importante:
+  // não retornar false para erros desconhecidos.
 });
