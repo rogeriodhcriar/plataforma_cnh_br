@@ -15,6 +15,10 @@ const {
   createEsbuildPlugin,
 } = require("@badeball/cypress-cucumber-preprocessor/esbuild");
 
+const {
+  saveExecution,
+} = require("./cypress/support/history/historyManager");
+
 dotenv.config();
 
 module.exports = defineConfig({
@@ -23,9 +27,12 @@ module.exports = defineConfig({
     // CUCUMBER
     // =====================================================
 
-    specPattern: ["cypress/features/**/*.feature"],
+    specPattern: [
+      "cypress/features/**/*.feature",
+    ],
 
-    stepDefinitions: "cypress/step_definitions/**/*.steps.js",
+    stepDefinitions:
+      "cypress/step_definitions/**/*.steps.js",
 
     allowCypressEnv: true,
 
@@ -34,11 +41,15 @@ module.exports = defineConfig({
     // =====================================================
 
     async setupNodeEvents(on, config) {
+
       // ===================================================
       // CUCUMBER
       // ===================================================
 
-      await addCucumberPreprocessorPlugin(on, config);
+      await addCucumberPreprocessorPlugin(
+        on,
+        config
+      );
 
       // ===================================================
       // ESBUILD
@@ -47,7 +58,9 @@ module.exports = defineConfig({
       on(
         "file:preprocessor",
         createBundler({
-          plugins: [createEsbuildPlugin(config)],
+          plugins: [
+            createEsbuildPlugin(config),
+          ],
         })
       );
 
@@ -55,57 +68,121 @@ module.exports = defineConfig({
       // AMBIENTE
       // ===================================================
 
-      const ambiente = config.env.ambiente || "dev";
+      const ambiente =
+        config.env.ambiente || "dev";
 
-      if (!["dev", "prod"].includes(ambiente)) {
+      if (
+        ![
+          "dev",
+          "prod",
+        ].includes(ambiente)
+      ) {
         throw new Error(
           `Ambiente inválido: ${ambiente}. Use "dev" ou "prod".`
         );
       }
+
+      // ===================================================
+      // BASE URL
+      // ===================================================
 
       config.baseUrl =
         ambiente === "dev"
           ? "https://devds.plataformacnhdobrasil.com.br"
           : "https://plataformacnhdobrasil.com.br";
 
-      config.env.ambiente = ambiente;
+      config.env.ambiente =
+        ambiente;
 
-      console.log("🌎 AMBIENTE:", ambiente);
-      console.log("🌐 BASE URL:", config.baseUrl);
+      // ===================================================
+      // LOG DO AMBIENTE
+      // ===================================================
+
+      console.log("");
+
+      console.log(
+        "========================================"
+      );
+
+      console.log(
+        "🌎 AMBIENTE:",
+        ambiente
+      );
+
+      console.log(
+        "🌐 BASE URL:",
+        config.baseUrl
+      );
+
+      console.log(
+        "========================================"
+      );
+
+      console.log("");
 
       // ===================================================
       // FUNÇÃO CENTRAL DO DASHBOARD
       // ===================================================
 
-      async function sendDashboardEvent(event) {
-        console.log("📊 DASHBOARD EVENT:", event);
+      async function sendDashboardEvent(
+        event
+      ) {
 
-        const response = await fetch(
-          "http://localhost:3000/live-summary/update",
-          {
-            method: "POST",
-
-            headers: {
-              "Content-Type": "application/json",
-            },
-
-            body: JSON.stringify(event),
-          }
+        console.log(
+          "📊 DASHBOARD EVENT:",
+          event
         );
 
-        if (!response.ok) {
-          const body = await response.text();
+        try {
 
-          throw new Error(
-            `Falha ao atualizar live-summary: HTTP ${response.status} - ${body}`
+          const response =
+            await fetch(
+              "http://localhost:3000/live-summary/update",
+              {
+                method: "POST",
+
+                headers: {
+                  "Content-Type":
+                    "application/json",
+                },
+
+                body:
+                  JSON.stringify(event),
+              }
+            );
+
+          if (!response.ok) {
+
+            const body =
+              await response.text();
+
+            throw new Error(
+              `Falha ao atualizar live-summary: HTTP ${response.status} - ${body}`
+            );
+          }
+
+          const data =
+            await response.json();
+
+          console.log(
+            "✅ DASHBOARD RESPONSE:",
+            data
           );
+
+          return data;
+
+        } catch (error) {
+
+          console.error(
+            "❌ ERRO AO ENVIAR EVENTO PARA O DASHBOARD:"
+          );
+
+          console.error(
+            error.message
+          );
+
+          throw error;
         }
-
-        const data = await response.json();
-
-        console.log("✅ DASHBOARD RESPONSE:", data);
-
-        return data;
       }
 
       // ===================================================
@@ -113,11 +190,15 @@ module.exports = defineConfig({
       // ===================================================
 
       on("task", {
+
         // -------------------------------------------------
         // AUTENTICAÇÃO
         // -------------------------------------------------
 
-        getCredentials({ profile }) {
+        getCredentials({
+          profile,
+        }) {
+
           return authTasks.getCredentials({
             ambiente,
             profile,
@@ -129,7 +210,10 @@ module.exports = defineConfig({
         // -------------------------------------------------
 
         logMessage(message) {
-          console.log(message);
+
+          console.log(
+            message
+          );
 
           return null;
         },
@@ -138,8 +222,13 @@ module.exports = defineConfig({
         // DASHBOARD
         // -------------------------------------------------
 
-        async dashboardEvent(event) {
-          return sendDashboardEvent(event);
+        async dashboardEvent(
+          event
+        ) {
+
+          return sendDashboardEvent(
+            event
+          );
         },
 
         // -------------------------------------------------
@@ -154,70 +243,327 @@ module.exports = defineConfig({
       // RESULTADO FINAL DA SPEC
       // ===================================================
 
-      on("after:spec", async (spec, results) => {
-        console.log("");
-        console.log("========================================");
-        console.log("🏁 SPEC FINALIZADA");
-        console.log("========================================");
-
-        console.log("📄 SPEC:", spec.name);
-
-        console.log(
-          "🧪 TOTAL DE TESTES:",
-          results.tests?.length || 0
-        );
-
-        console.log("🧪 RESULTADOS:", results.tests);
-
-        console.log("========================================");
-
-        // -------------------------------------------------
-        // GARANTE QUE EXISTEM TESTES
-        // -------------------------------------------------
-
-        if (!results.tests || results.tests.length === 0) {
-          console.log("⚠️ Nenhum teste encontrado na spec.");
-
-          return;
-        }
-
-        // -------------------------------------------------
-        // PROCESSA CADA TESTE
-        // -------------------------------------------------
-
-        for (const test of results.tests) {
-          const testName =
-            test.title[test.title.length - 1];
-
-          const status =
-            test.state === "passed"
-              ? "passed"
-              : "failed";
+      on(
+        "after:spec",
+        async (
+          spec,
+          results
+        ) => {
 
           console.log("");
-          console.log("🧪 TESTE:", testName);
-          console.log("🧪 ESTADO REAL:", test.state);
-          console.log("🧪 STATUS FINAL:", status);
 
-          // ------------------------------------------------
-          // ENVIA FINISH
-          // ------------------------------------------------
+          console.log(
+            "========================================"
+          );
 
-          await sendDashboardEvent({
-            type: "finish",
-            test: testName,
-            status,
-            environment: ambiente,
-          });
+          console.log(
+            "🏁 SPEC FINALIZADA"
+          );
 
-          console.log("✅ FINISH ENVIADO:", testName);
+          console.log(
+            "📄 SPEC:",
+            spec.name
+          );
+
+          console.log(
+            "🌎 AMBIENTE:",
+            ambiente
+          );
+
+          console.log(
+            "🧪 TOTAL DE TESTES:",
+            results.tests?.length || 0
+          );
+
+          console.log(
+            "========================================"
+          );
+
+          console.log(
+            "🧪 RESULTADOS:",
+            results.tests
+          );
+
+          // =============================================
+          // GARANTE QUE EXISTEM TESTES
+          // =============================================
+
+          if (
+            !results.tests ||
+            results.tests.length === 0
+          ) {
+
+            console.log(
+              "⚠️ Nenhum teste encontrado na spec."
+            );
+
+            return;
+          }
+
+          // =============================================
+          // PROCESSA CADA TESTE
+          // =============================================
+
+          for (
+            const test
+            of results.tests
+          ) {
+
+            // -------------------------------------------
+            // NOME DO TESTE
+            // -------------------------------------------
+
+            const testName =
+              test.title[
+                test.title.length - 1
+              ];
+
+            // -------------------------------------------
+            // ESTADO REAL DO CYPRESS
+            // -------------------------------------------
+
+            const status =
+              test.state === "passed"
+                ? "passed"
+                : "failed";
+
+            console.log("");
+
+            console.log(
+              "🧪 TESTE:",
+              testName
+            );
+
+            console.log(
+              "🧪 ESTADO REAL DO CYPRESS:",
+              test.state
+            );
+
+            console.log(
+              "🧪 STATUS FINAL:",
+              status
+            );
+
+            // =========================================
+            // ENVIA FINISH PARA O DASHBOARD
+            // =========================================
+
+            try {
+
+              await sendDashboardEvent({
+                type: "finish",
+
+                test:
+                  testName,
+
+                spec:
+                  spec.name,
+
+                status,
+
+                environment:
+                  ambiente,
+              });
+
+              console.log(
+                "✅ FINISH ENVIADO:",
+                testName
+              );
+
+            } catch (error) {
+
+              console.error(
+                "❌ ERRO AO ENVIAR FINISH:",
+                testName
+              );
+
+              console.error(
+                error.message
+              );
+            }
+          }
+
+          // =================================================
+          // CALCULA RESULTADOS DA EXECUÇÃO
+          // =================================================
+
+          const total =
+            results.tests.length;
+
+          const approved =
+            results.tests.filter(
+              (test) =>
+                test.state === "passed"
+            ).length;
+
+          const failed =
+            results.tests.filter(
+              (test) =>
+                test.state === "failed"
+            ).length;
+
+          const successRate =
+            total > 0
+              ? Number(
+                  (
+                    (approved / total) *
+                    100
+                  ).toFixed(2)
+                )
+              : 0;
+
+          // =================================================
+          // MONTA OBJETO DO HISTÓRICO
+          // =================================================
+
+          const execution = {
+
+            date:
+              new Date().toISOString(),
+
+            environment:
+              ambiente,
+
+            spec:
+              spec.name,
+
+            total,
+
+            approved,
+
+            failed,
+
+            successRate,
+
+            tests:
+              results.tests.map(
+                (test) => ({
+
+                  name:
+                    test.title[
+                      test.title.length - 1
+                    ],
+
+                  status:
+                    test.state === "passed"
+                      ? "passed"
+                      : "failed",
+                })
+              ),
+          };
+
+          // =================================================
+          // SALVA NO HISTÓRICO
+          // =================================================
+
+          console.log("");
+
+          console.log(
+            "========================================"
+          );
+
+          console.log(
+            "📚 SALVANDO EXECUÇÃO NO HISTÓRICO"
+          );
+
+          console.log(
+            "========================================"
+          );
+
+          try {
+
+            saveExecution(
+              execution
+            );
+
+            console.log(
+              "✅ EXECUÇÃO SALVA NO HISTÓRICO"
+            );
+
+          } catch (error) {
+
+            console.error(
+              "❌ ERRO AO SALVAR HISTÓRICO:"
+            );
+
+            console.error(
+              error.message
+            );
+          }
+
+          // =================================================
+          // RESUMO
+          // =================================================
+
+          console.log("");
+
+          console.log(
+            "========================================"
+          );
+
+          console.log(
+            "📊 RESUMO DA EXECUÇÃO"
+          );
+
+          console.log(
+            "========================================"
+          );
+
+          console.log(
+            "📄 Spec:",
+            spec.name
+          );
+
+          console.log(
+            "🌎 Ambiente:",
+            ambiente
+          );
+
+          console.log(
+            "🧪 Total:",
+            total
+          );
+
+          console.log(
+            "✅ Aprovados:",
+            approved
+          );
+
+          console.log(
+            "❌ Reprovados:",
+            failed
+          );
+
+          console.log(
+            "📈 Taxa de sucesso:",
+            `${successRate}%`
+          );
+
+          console.log(
+            "========================================"
+          );
+
+          console.log("");
+
+          console.log(
+            "========================================"
+          );
+
+          console.log(
+            "🏁 DASHBOARD ATUALIZADO"
+          );
+
+          console.log(
+            "📚 HISTÓRICO ATUALIZADO"
+          );
+
+          console.log(
+            "========================================"
+          );
+
+          console.log("");
         }
-
-        console.log("");
-        console.log("========================================");
-        console.log("🏁 DASHBOARD ATUALIZADO");
-        console.log("========================================");
-      });
+      );
 
       // ===================================================
       // RETORNA CONFIG
@@ -238,13 +584,22 @@ module.exports = defineConfig({
     // REPORTER
     // =====================================================
 
-    reporter: "mochawesome",
+    reporter:
+      "mochawesome",
 
     reporterOptions: {
-      reportDir: "cypress/reports",
-      overwrite: false,
-      html: false,
-      json: true,
+
+      reportDir:
+        "cypress/reports",
+
+      overwrite:
+        false,
+
+      html:
+        false,
+
+      json:
+        true,
     },
   },
 });

@@ -6,6 +6,7 @@ node_modules/
 
 # Cypress generated files
 cypress/reports/
+reports/
 cypress/logs/
 cypress/screenshots/
 cypress/videos/

@@ -1,0 +1,33 @@
+{
+  "runs": [
+    {
+      "id": "2026-08-25T19:32:15.421Z",
+      "date": "2026-08-25",
+      "time": "16:32:15",
+      "environment": "dev",
+
+      "totalTests": 10,
+      "approved": 8,
+      "failed": 2,
+      "successRate": 80,
+
+      "duration": 125,
+
+      "suites": [
+        {
+          "name": "Navegação na home",
+          "tests": [
+            {
+              "name": "Acessar a página Como funciona",
+              "status": "passed"
+            },
+            {
+              "name": "Acessar Conheça o CRIAR",
+              "status": "failed"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
